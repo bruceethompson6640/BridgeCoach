@@ -240,7 +240,7 @@
     .bid-button .suit-red { color: #db5362; }
 
     .feedback {
-      min-height: 78px;
+      min-height: 100px;
       margin-top: auto;
       padding: 10px 12px;
       border: 1px solid #eeebf3;
@@ -250,9 +250,9 @@
     .feedback.correct { border-color: #ccebd8; background: var(--mint); }
     .feedback.incorrect { border-color: #f3d4d7; background: var(--rose); }
     .feedback-top { gap: 8px; }
-    .feedback-title { font-size: 11px; font-weight: 850; }
-    .feedback-mark { font-size: 14px; font-weight: 900; }
-    .feedback-copy { margin: 4px 0 0; color: #65677b; font-size: 14px; line-height: 1.4; }
+    .feedback-title { font-size: 16px; font-weight: 850; }
+    .feedback-mark { font-size: 20px; font-weight: 900; }
+    .feedback-copy { margin: 4px 0 0; color: #65677b; font-size: 20px; line-height: 1.4; }
     .helper { margin: 7px 0 0; color: var(--muted); font-size: 9px; text-align: center; }
 
     .modal {
@@ -330,10 +330,10 @@
       .bid-grid { gap: 5px; }
       .bid-button { min-height: 34px; border-radius: 9px; font-size: 13px; }
       .bid-button.invalid { font-size: 8px; }
-      .feedback { min-height: 64px; padding: 7px 9px; border-radius: 11px; }
-      .feedback-title { font-size: 10px; }
-      .feedback-copy { margin-top: 3px; font-size: 12px; line-height: 1.35; }
-      .feedback-mark { font-size: 12px; }
+      .feedback { min-height: 98px; padding: 7px 9px; border-radius: 11px; }
+      .feedback-title { font-size: 14px; }
+      .feedback-copy { margin-top: 3px; font-size: 17px; line-height: 1.35; }
+      .feedback-mark { font-size: 17px; }
       .helper { margin-top: 5px; font-size: 8px; }
     }
 
@@ -349,7 +349,7 @@
       .primary-button, .soft-button { min-height: 29px; }
       .score-card { padding: 5px 8px 4px; }
       .bid-button { min-height: 31px; }
-      .feedback { min-height: 60px; padding: 6px 8px; }
+      .feedback { height: 64px; min-height: 64px; padding: 6px 8px; }
     }
 
     .suit-cards { container-type: inline-size; flex-wrap: nowrap; gap: 2px; }
@@ -382,6 +382,9 @@
       .bid-button { min-height: 30px; }
     }
     @media (max-width: 700px) and (max-height: 600px) { .helper { display: none; } }
+    @media (max-width: 700px) and (min-height: 601px) and (max-height: 690px) {
+      .feedback { height: 54px; min-height: 54px; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
