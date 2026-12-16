@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2ff">
+  <title>Opening Bid Coach — Bridge Bid Trainer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20233a;
+      --muted: #767991;
+      --paper: #fffefa;
+      --line: #ece9f4;
+      --purple: #6b55db;
+      --purple-dark: #4f3bc1;
+      --mint: #dff5e8;
+      --mint-ink: #21744b;
+      --rose: #ffeaec;
+      --rose-ink: #bd4754;
+      --gold: #fff0c8;
+      --shadow: 0 18px 55px rgba(58, 45, 114, .13);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse at 10% 12%, rgba(255, 214, 223, .65), transparent 34%),
+        radial-gradient(ellipse at 92% 84%, rgba(188, 239, 218, .68), transparent 35%),
+        #f5f2ff;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .app {
+      width: min(1080px, 100%);
+      height: min(960px, 100dvh);
+      min-height: 0;
+      margin: 0 auto;
+      padding: 16px 20px 18px;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .topbar, .brand, .top-actions, .panel-heading, .hand-actions, .score-row,
+    .section-heading, .feedback-top, .deal-actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar, .panel-heading, .section-heading, .feedback-top, .score-row {
+      justify-content: space-between;
+    }
+
+    .brand { gap: 10px; min-width: 0; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--purple);
+      color: #fff;
+      font-size: 22px;
+      box-shadow: 0 7px 16px rgba(107, 85, 219, .22);
+    }
+    .brand-title { font-size: 15px; font-weight: 850; letter-spacing: -.3px; }
+    .brand-subtitle { margin-top: 1px; color: var(--muted); font-size: 11px; }
+    .top-actions { gap: 8px; }
+    .icon-button, .soft-button {
+      min-height: 36px;
+      border: 1px solid #e8e4f2;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .76);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .icon-button { padding: 0 12px; font-size: 12px; font-weight: 750; }
+    .icon-button:hover, .soft-button:hover { border-color: #b7adef; background: #fff; }
+
+    .intro { padding: 2px 2px 0; }
+    .eyebrow {
+      color: var(--purple-dark);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 1.15px;
+      text-transform: uppercase;
+    }
+    h1 { margin: 3px 0 2px; font-size: clamp(20px, 3vw, 27px); letter-spacing: -1px; line-height: 1.1; }
+    .intro p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      gap: 14px;
+      min-height: 0;
+    }
+    .panel {
+      min-width: 0;
+      min-height: 0;
+      padding: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .8);
+      border-radius: 22px;
+      background: rgba(255, 254, 250, .94);
+      box-shadow: var(--shadow);
+    }
+    .hand-panel, .bid-panel { display: flex; flex-direction: column; }
+    .panel-heading { margin-bottom: 10px; gap: 8px; }
+    .panel-heading h2, .section-heading h2 { margin: 2px 0 0; font-size: 16px; letter-spacing: -.35px; }
+    .panel-kicker { color: var(--muted); font-size: 10px; font-weight: 750; }
+    .deck-chip, .round-chip {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: #f0edff;
+      color: var(--purple-dark);
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .deck-chip { background: #e8f7ed; color: #28774e; }
+
+    .hand-card {
+      display: grid;
+      gap: 0;
+      padding: 4px 11px;
+      border: 1px solid #f0edf4;
+      border-radius: 15px;
+      background: #fff;
+    }
+    .suit-row {
+      display: grid;
+      grid-template-columns: 27px minmax(0, 1fr);
+      align-items: center;
+      min-height: 34px;
+      border-bottom: 1px solid #f2f0f5;
+    }
+    .suit-row:last-child { border-bottom: 0; }
+    .suit-symbol { font-size: 20px; font-weight: 850; text-align: center; }
+    .suit-cards { display: flex; flex-wrap: wrap; gap: 5px; }
+    .rank {
+      min-width: 22px;
+      height: 24px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 7px;
+      background: #f6f5f9;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .red { color: #df5365; }
+    .black { color: #262a3d; }
+
+    .hand-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.25fr;
+      gap: 7px;
+      margin-top: 9px;
+    }
+    .stat {
+      min-width: 0;
+      padding: 7px 8px;
+      border-radius: 11px;
+      background: #f6f4fb;
+    }
+    .stat-label { color: var(--muted); font-size: 9px; font-weight: 700; }
+    .stat-value { margin-top: 1px; font-size: 16px; font-weight: 850; line-height: 1.1; }
+    .stat-note { margin-top: 2px; color: var(--muted); font-size: 8px; white-space: nowrap; }
+    .shape-stat .stat-value { font-size: 13px; letter-spacing: .2px; }
+    .hand-actions { gap: 8px; margin-top: 9px; }
+    .primary-button, .soft-button {
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 800;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+    .primary-button {
+      border: 0;
+      background: var(--purple);
+      color: #fff;
+      box-shadow: 0 7px 14px rgba(107, 85, 219, .2);
+    }
+    .primary-button:hover { transform: translateY(-1px); background: var(--purple-dark); }
+    .primary-button:disabled { cursor: default; opacity: .48; transform: none; }
+    .soft-button { border: 1px solid #e8e4f2; background: #fff; color: #55566a; }
+    .score-card {
+      margin-top: auto;
+      padding: 10px 12px 8px;
+      border-radius: 13px;
+      background: #f4f1ff;
+    }
+    .score-row + .score-row { margin-top: 4px; }
+    .score-label { color: var(--muted); font-size: 10px; }
+    .score-value { font-size: 12px; font-weight: 850; }
+    .score-track { height: 4px; margin-top: 7px; overflow: hidden; border-radius: 9px; background: #dfdaf4; }
+    .score-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #72d6a0, #6b55db); transition: width .25s ease; }
+
+    .section-heading { margin-bottom: 9px; gap: 8px; }
+    .section-heading h2 { font-size: 15px; }
+    .section-heading p { margin: 2px 0 0; color: var(--muted); font-size: 10px; }
+    .bid-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .bid-button {
+      min-width: 0;
+      min-height: 42px;
+      padding: 0 3px;
+      border: 1px solid #ebe8f1;
+      border-radius: 11px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 850;
+      box-shadow: 0 2px 4px rgba(52, 48, 73, .03);
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .bid-button:hover:not(:disabled) { transform: translateY(-2px); border-color: #a99aee; background: #f7f5ff; }
+    .bid-button:focus-visible, .primary-button:focus-visible, .soft-button:focus-visible,
+    .icon-button:focus-visible { outline: 3px solid #a798f0; outline-offset: 2px; }
+    .bid-button:disabled { cursor: default; opacity: .46; }
+    .bid-button.picked { border: 2px solid var(--purple); background: #f2efff; }
+    .bid-button.invalid { color: #9c9baa; background: #f8f7f9; font-size: 10px; }
+    .bid-button.pass { background: #fff4db; color: #805c0d; }
+    .bid-button.pass:hover:not(:disabled) { border-color: #e4c56c; background: #fff0c8; }
+    .bid-button .suit-red { color: #db5362; }
+
+    .feedback {
+      min-height: 78px;
+      margin-top: auto;
+      padding: 10px 12px;
+      border: 1px solid #eeebf3;
+      border-radius: 14px;
+      background: #faf9fc;
+    }
+    .feedback.correct { border-color: #ccebd8; background: var(--mint); }
+    .feedback.incorrect { border-color: #f3d4d7; background: var(--rose); }
+    .feedback-top { gap: 8px; }
+    .feedback-title { font-size: 11px; font-weight: 850; }
+    .feedback-mark { font-size: 14px; font-weight: 900; }
+    .feedback-copy { margin: 4px 0 0; color: #65677b; font-size: 14px; line-height: 1.4; }
+    .helper { margin: 7px 0 0; color: var(--muted); font-size: 9px; text-align: center; }
+
+    .modal {
+      position: fixed;
+      z-index: 3;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(29, 27, 47, .48);
+      backdrop-filter: blur(5px);
+    }
+    .modal[hidden] { display: none; }
+    .modal-card {
+      width: min(620px, 100%);
+      max-height: min(86dvh, 760px);
+      padding: 20px;
+      overflow: auto;
+      border: 1px solid #fff;
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 22px 70px rgba(22, 18, 54, .24);
+    }
+    .modal-header { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .modal-header h2 { margin: 0; font-size: 20px; letter-spacing: -.6px; }
+    .modal-header p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .close-button { width: 32px; height: 32px; border: 0; border-radius: 10px; background: #f1eff7; cursor: pointer; font-size: 18px; }
+    .rules-list { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .rules-list li { padding: 10px 12px; border-radius: 12px; background: #f7f5fb; color: #55566a; font-size: 11px; line-height: 1.45; }
+    .rules-list strong { color: var(--ink); }
+    .rule-note { margin-top: 12px; padding: 11px 12px; border-radius: 12px; background: #fff3d4; color: #70551b; font-size: 10px; line-height: 1.45; }
+
+    @media (max-width: 700px) {
+      .app {
+        width: 100%;
+        height: 100dvh;
+        padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+        gap: 8px;
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+      .brand-mark { width: 34px; height: 34px; border-radius: 11px; font-size: 20px; }
+      .brand-title { font-size: 13px; }
+      .brand-subtitle { font-size: 9px; }
+      .icon-button { min-height: 33px; padding: 0 9px; font-size: 10px; }
+      .intro { padding-left: 1px; }
+      .eyebrow { font-size: 8px; }
+      h1 { margin: 2px 0; font-size: 21px; }
+      .intro p { font-size: 10px; }
+      .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, .92fr) minmax(0, 1.08fr); gap: 9px; }
+      .panel { padding: 10px 11px; border-radius: 17px; }
+      .panel-heading { margin-bottom: 6px; }
+      .panel-heading h2 { font-size: 14px; }
+      .panel-kicker { font-size: 8px; }
+      .deck-chip, .round-chip { padding: 5px 7px; font-size: 9px; }
+      .hand-card { padding: 2px 8px; border-radius: 12px; }
+      .suit-row { grid-template-columns: 25px minmax(0, 1fr); min-height: 27px; }
+      .suit-symbol { font-size: 17px; }
+      .suit-cards { gap: 2px; }
+      .rank { min-width: 16px; height: 20px; border-radius: 6px; font-size: 9px; }
+      .hand-summary { gap: 5px; margin-top: 6px; }
+      .stat { padding: 5px 6px; border-radius: 9px; }
+      .stat-label { font-size: 8px; }
+      .stat-value { font-size: 14px; }
+      .stat-note { font-size: 7px; }
+      .shape-stat .stat-value { font-size: 11px; }
+      .hand-actions { gap: 6px; margin-top: 6px; }
+      .primary-button, .soft-button { min-height: 32px; padding: 0 10px; border-radius: 10px; font-size: 10px; }
+      .score-card { padding: 7px 9px 6px; border-radius: 11px; }
+      .score-label { font-size: 9px; }
+      .score-value { font-size: 10px; }
+      .score-track { margin-top: 5px; }
+      .section-heading { margin-bottom: 6px; }
+      .section-heading h2 { font-size: 13px; }
+      .section-heading p { font-size: 9px; }
+      .bid-grid { gap: 5px; }
+      .bid-button { min-height: 34px; border-radius: 9px; font-size: 13px; }
+      .bid-button.invalid { font-size: 8px; }
+      .feedback { min-height: 64px; padding: 7px 9px; border-radius: 11px; }
+      .feedback-title { font-size: 10px; }
+      .feedback-copy { margin-top: 3px; font-size: 12px; line-height: 1.35; }
+      .feedback-mark { font-size: 12px; }
+      .helper { margin-top: 5px; font-size: 8px; }
+    }
+
+    @media (max-width: 700px) and (max-height: 690px) {
+      .app { gap: 6px; padding-top: max(7px, env(safe-area-inset-top)); padding-bottom: max(7px, env(safe-area-inset-bottom)); }
+      .workspace { grid-template-rows: minmax(0, .88fr) minmax(0, 1.12fr); gap: 6px; }
+      .panel { padding: 8px 9px; }
+      .panel-heading { margin-bottom: 4px; }
+      .suit-row { min-height: 23px; }
+      .rank { min-width: 18px; height: 18px; font-size: 9px; }
+      .hand-summary { margin-top: 4px; }
+      .hand-actions { margin-top: 4px; }
+      .primary-button, .soft-button { min-height: 29px; }
+      .score-card { padding: 5px 8px 4px; }
+      .bid-button { min-height: 31px; }
+      .feedback { min-height: 60px; padding: 6px 8px; }
+    }
+
+    .suit-cards { container-type: inline-size; flex-wrap: nowrap; gap: 2px; }
+    .rank {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 32px;
+      height: 26px;
+      font-size: min(22px, calc((100cqw - var(--rank-gaps)) / var(--rank-divisor)));
+      line-height: 1;
+    }
+    .bid-button { font-size: clamp(16px, 5vw, 20px); line-height: 1; white-space: nowrap; }
+    .bid-button.invalid { font-size: 10px; white-space: normal; }
+    @media (max-width: 700px) {
+      .workspace { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+      .rank { height: 24px; }
+      .feedback { overflow: auto; }
+    }
+    @media (max-width: 700px) and (max-height: 810px) {
+      .score-card { display: flex; gap: 12px; padding: 5px 8px; }
+      .score-row { gap: 4px; }
+      .score-row + .score-row { margin-top: 0; }
+      .score-track { display: none; }
+      .bid-grid { gap: 3px; }
+      .bid-button { min-height: 30px; }
+    }
+    @media (max-width: 700px) and (max-height: 690px) {
+      .workspace { grid-template-rows: minmax(0, 1.04fr) minmax(0, .96fr); }
+      .rank { height: 22px; font-size: min(20px, calc((100cqw - var(--rank-gaps)) / var(--rank-divisor))); }
+      .bid-button { min-height: 30px; }
+    }
+    @media (max-width: 700px) and (max-height: 600px) { .helper { display: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    @page { size: A4; margin: 15mm; }
+    @media print {
+      body { min-width: 0; min-height: 0; background: #fff; }
+      .app { display: none !important; }
+      .modal {
+        position: static;
+        display: block !important;
+        padding: 0;
+        background: #fff;
+        backdrop-filter: none;
+      }
+      .modal-card {
+        width: 100%;
+        max-height: none;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .close-button { display: none; }
+      .rules-list { gap: 7px; }
+      .rules-list li, .rule-note { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">♠</div>
+        <div>
+          <div class="brand-title">Opening Bid Coach</div>
+          <div class="brand-subtitle">A little practice for your next bridge night</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="icon-button" href="index.html" style="display:inline-grid;place-items:center;text-decoration:none;">Apps</a>
+        <button class="icon-button" id="rules-open" type="button">ⓘ Rules &amp; scoring</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="panel hand-panel" aria-labelledby="hand-title">
+        <div class="panel-heading">
+          <div>
+            <div class="panel-kicker">Your deal</div>
+            <h2 id="hand-title">South’s hand</h2>
+          </div>
+          <span class="deck-chip">♣ 13 cards</span>
+        </div>
+        <div class="hand-card" id="hand" aria-label="Your bridge hand"></div>
+        <div class="hand-summary" aria-label="Hand points and shape">
+          <div class="stat">
+            <div class="stat-label">HCP</div>
+            <div class="stat-value" id="hcp-value">—</div>
+            <div class="stat-note">high-card points</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total points</div>
+            <div class="stat-value" id="total-value">—</div>
+            <div class="stat-note">HCP + distribution</div>
+          </div>
+          <div class="stat shape-stat">
+            <div class="stat-label">Shape · ♠ ♥ ♦ ♣</div>
+            <div class="stat-value" id="shape-value">—</div>
+            <div class="stat-note">suit lengths</div>
+          </div>
+        </div>
+        <div class="hand-actions">
+          <button class="primary-button" id="deal-button" type="button">Deal a new hand ↻</button>
+          <button class="soft-button" id="reset-button" type="button">Reset score</button>
+        </div>
+        <div class="score-card" aria-live="polite">
+          <div class="score-row"><span class="score-label">Correct bids</span><strong class="score-value" id="score-value">0 / 0</strong></div>
+          <div class="score-row"><span class="score-label">Accuracy</span><strong class="score-value" id="accuracy-value">0%</strong></div>
+          <div class="score-track" aria-hidden="true"><div class="score-fill" id="score-fill"></div></div>
+        </div>
+      </section>
+
+      <section class="panel bid-panel" aria-labelledby="bids-title">
+        <div class="section-heading">
+          <div>
+            <div class="panel-kicker">Opening bid practice</div>
+            <h2 id="bids-title">Choose your opening call</h2>
+          </div>
+          <span class="round-chip" id="round-chip">Hand 1</span>
+        </div>
+        <div class="bid-grid" id="bid-grid" role="group" aria-label="Opening bids"></div>
+        <div class="feedback" id="feedback" aria-live="polite">
+          <div class="feedback-top">
+            <span class="feedback-title" id="feedback-title">Your call?</span>
+            <span class="feedback-mark" id="feedback-mark"></span>
+          </div>
+          <p class="feedback-copy" id="feedback-copy">Choose a bid above to see how it matches the opening rules.</p>
+        </div>
+        <p class="helper">3NT is not an available opening call. The rules panel explains point counting and tie-breaks.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal" id="rules-modal" role="dialog" aria-modal="true" aria-labelledby="rules-title" hidden>
+    <section class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="rules-title">Opening rules &amp; scoring</h2>
+          <p>Updated chart interpretation and implementation assumptions · November 2026</p>
+        </div>
+        <button class="close-button" id="rules-close" type="button" aria-label="Close rules">×</button>
+      </div>
+      <ul class="rules-list">
+        <li><strong>Points.</strong> “Points” means HCP plus one distribution point for each card beyond four in each suit. HCP are A=4, K=3, Q=2, J=1; “HCP in suit” counts honors in that suit only.</li>
+        <li><strong>Balanced.</strong> The shape must be exactly 4-3-3-3, 4-4-3-2, or 5-3-3-2 in any suit order.</li>
+        <li><strong>1♣/1♦.</strong> 12+ points, no five-card major, and no higher-priority opening. At 16+ points with 3+ clubs, bid 1♣; otherwise bid the longer minor. With equal lengths, bid 1♣ with exactly three clubs, otherwise 1♦.</li>
+        <li><strong>1♥/1♠.</strong> 12+ points, at least five cards in a major, and no higher-priority opening. Bid the longer major; with equal lengths, bid 1♥ at 16+ points, otherwise 1♠.</li>
+        <li><strong>1NT.</strong> 15–17 HCP and balanced.</li>
+        <li><strong>2♣.</strong> 22+ HCP; or an unbalanced hand with a 6+ card suit, at most 4 losers, and at least 4 quick tricks. Forcing.</li>
+        <li><strong>2♦/2♥/2♠.</strong> Weak openings: 6–11 HCP, exactly six cards in the bid suit, at least 4 HCP in that suit, more than half of the opening hand's HCP in that suit, and fewer than 4 cards in each unbid major. Thus 2♦ requires fewer than 4 hearts and spades, 2♥ fewer than 4 spades, and 2♠ fewer than 4 hearts.</li>
+        <li><strong>2NT.</strong> 20–21 HCP and balanced.</li>
+        <li><strong>3♣.</strong> Weak opening: 6–11 HCP, six or seven clubs, at least 4 club HCP, more than half of the opening hand's HCP in clubs, and fewer than 4 cards in each major.</li>
+        <li><strong>3♦/3♥/3♠.</strong> Weak openings: 6–11 HCP, exactly seven cards in the bid suit, at least 4 HCP there, and more than half of the opening hand's HCP in that suit.</li>
+        <li><strong>4♣/4♦/4♥/4♠.</strong> Weak openings: 6–11 HCP, at least eight cards in the bid suit, at least 4 HCP there, and more than half of the opening hand's HCP in that suit.</li>
+        <li><strong>Pass.</strong> Pass when none of the opening rules applies. 3NT is not an opening bid in this chart.</li>
+      </ul>
+      <div class="rule-note"><strong>When rules overlap:</strong> Priority tiers are strong openings, notrump openings, natural one-level suit openings, weak/preemptive openings, then Pass. Natural one-level openings take priority over weak higher-level openings; among weak openings, qualifying majors take priority over weak minors. For weak openings, the range is 6–11 HCP, not total points. A majority means strictly more than half the HCP in the 13-card hand being evaluated; distribution points do not count. <strong>2♣ losers:</strong> Count each missing A, K or Q among the first three cards of a suit, up to its length: a void has 0 losers, a singleton missing the ace 1, and a doubleton missing the ace and/or king up to 2. <strong>Quick tricks:</strong> Per suit count AK as 2, AQ as 1½, A as 1, KQ as 1, or a guarded K as ½; add suit totals. The loser count assumes a fit and is an approximation, not a guarantee of playing tricks. The chart does not specify a call when a long suit misses its suit-HCP requirement, so Pass is the fallback whenever no listed opening rule applies.</div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const SUITS = [
+        { code: "S", symbol: "♠", color: "black", name: "spades" },
+        { code: "H", symbol: "♥", color: "red", name: "hearts" },
+        { code: "D", symbol: "♦", color: "red", name: "diamonds" },
+        { code: "C", symbol: "♣", color: "black", name: "clubs" }
+      ];
+      const RANKS = ["A", "K", "Q", "J", "10", "9", "8", "7", "6", "5", "4", "3", "2"];
+      const HCP = { A: 4, K: 3, Q: 2, J: 1 };
+      const BID_CELLS = [
+        { level: 1, suit: "C" }, { level: 1, suit: "D" }, { level: 1, suit: "H" }, { level: 1, suit: "S" }, { level: 1, suit: "NT" },
+        { level: 2, suit: "C" }, { level: 2, suit: "D" }, { level: 2, suit: "H" }, { level: 2, suit: "S" }, { level: 2, suit: "NT" },
+        { level: 3, suit: "C" }, { level: 3, suit: "D" }, { level: 3, suit: "H" }, { level: 3, suit: "S" }, { level: 3, suit: "INVALID" },
+        { level: 4, suit: "C" }, { level: 4, suit: "D" }, { level: 4, suit: "H" }, { level: 4, suit: "S" }, { level: 0, suit: "PASS" }
+      ];
+      const els = {
+        hand: document.getElementById("hand"),
+        hcp: document.getElementById("hcp-value"),
+        total: document.getElementById("total-value"),
+        shape: document.getElementById("shape-value"),
+        grid: document.getElementById("bid-grid"),
+        score: document.getElementById("score-value"),
+        accuracy: document.getElementById("accuracy-value"),
+        fill: document.getElementById("score-fill"),
+        round: document.getElementById("round-chip"),
+        feedback: document.getElementById("feedback"),
+        feedbackTitle: document.getElementById("feedback-title"),
+        feedbackMark: document.getElementById("feedback-mark"),
+        feedbackCopy: document.getElementById("feedback-copy"),
+        modal: document.getElementById("rules-modal")
+      };
+
+      let hand = null;
+      let round = 0;
+      let correct = 0;
+      let answered = 0;
+
+      function makeDeck() {
+        return SUITS.flatMap(suit => RANKS.map(rank => ({ suit: suit.code, rank })));
+      }
+
+      function dealHand() {
+        const deck = makeDeck();
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        return deck.slice(0, 13);
+      }
+
+      function suitCards(cards, suitCode) {
+        return cards.filter(card => card.suit === suitCode)
+          .sort((a, b) => RANKS.indexOf(a.rank) - RANKS.indexOf(b.rank));
+      }
+
+      function openingTrickCounts(cards) {
+        return SUITS.reduce((total, suit) => {
+          const ranks = suitCards(cards, suit.code).map(card => card.rank);
+          const has = rank => ranks.includes(rank);
+          const losers = ["A", "K", "Q"].slice(0, Math.min(3, ranks.length))
+            .filter(rank => !has(rank)).length;
+          let quickTricks = 0;
+          if (has("A")) quickTricks = has("K") ? 2 : has("Q") && ranks.length >= 2 ? 1.5 : 1;
+          else if (has("K") && ranks.length >= 2) quickTricks = has("Q") ? 1 : 0.5;
+          return { losers: total.losers + losers, quickTricks: total.quickTricks + quickTricks };
+        }, { losers: 0, quickTricks: 0 });
+      }
+
+      function handStats(cards) {
+        const lengths = Object.fromEntries(SUITS.map(suit => [suit.code, suitCards(cards, suit.code).length]));
+        const suitHcp = Object.fromEntries(SUITS.map(suit => [
+          suit.code,
+          suitCards(cards, suit.code).reduce((sum, card) => sum + (HCP[card.rank] || 0), 0)
+        ]));
+        const hcp = Object.values(suitHcp).reduce((sum, value) => sum + value, 0);
+        const distribution = SUITS.reduce((sum, suit) => sum + Math.max(0, lengths[suit.code] - 4), 0);
+        const points = hcp + distribution;
+        const shapePattern = SUITS.map(suit => lengths[suit.code]).sort((a, b) => b - a).join("-");
+        const balanced = ["4-3-3-3", "4-4-3-2", "5-3-3-2"].includes(shapePattern);
+        const { losers, quickTricks } = openingTrickCounts(cards);
+        return { lengths, suitHcp, hcp, points, balanced, losers, quickTricks };
+      }
+
+      function bidText(bid) {
+        if (bid === "Pass") return "Pass";
+        const symbol = SUITS.find(suit => suit.code === bid.slice(-1));
+        return bid.endsWith("NT") ? bid : `${bid.slice(0, -1)}${symbol ? symbol.symbol : ""}`;
+      }
+
+      function chooseOpening(stats) {
+        const { lengths: l, suitHcp, hcp, points, balanced, losers, quickTricks } = stats;
+        const fiveCardMajor = l.H >= 5 || l.S >= 5;
+        const oneNotrump = balanced && hcp >= 15 && hcp <= 17;
+        const weakReason = (suit, length, restrictMajors = false) =>
+          `6–11 HCP, ${length} ${SUITS.find(item => item.code === suit).name}, at least 4 HCP and more than half of the hand's HCP in that suit.${restrictMajors ? " Fewer than 4 cards in each unbid major." : ""}`;
+        const noFourCardSideMajor = suit => (suit === "H" || l.H < 4) && (suit === "S" || l.S < 4);
+
+        if (balanced && hcp >= 20 && hcp <= 21) {
+          return { bid: "2NT", reason: "20–21 HCP and a balanced hand." };
+        }
+        if (hcp >= 22 || !balanced && Math.max(...Object.values(l)) >= 6 && losers <= 4 && quickTricks >= 4) {
+          return { bid: "2C", reason: hcp >= 22 ? "22+ HCP." : "Unbalanced, a 6+ card suit, at most 4 losers, and at least 4 quick tricks." };
+        }
+        if (oneNotrump) {
+          return { bid: "1NT", reason: "15–17 HCP and a balanced hand." };
+        }
+        if (points >= 12 && fiveCardMajor) {
+          const major = l.H > l.S ? "H" : l.S > l.H ? "S" : points >= 16 ? "H" : "S";
+          return {
+            bid: `1${major}`,
+            reason: l.H === l.S
+              ? `12+ total points and 5+ cards in a major; equal-length majors select ${bidText(`1${major}`)} ${points >= 16 ? "at 16+ points" : "below 16 points"}.`
+              : `12+ total points and 5+ cards in a major; ${SUITS.find(suit => suit.code === major).name} are the longer major.`
+          };
+        }
+        if (points >= 12 && !fiveCardMajor) {
+          let minor;
+          let lengthNote;
+          if (points >= 16 && l.C >= 3) {
+            minor = "C";
+            lengthNote = "At 16+ points, 3+ clubs select 1♣.";
+          } else if (l.C !== l.D) {
+            minor = l.C > l.D ? "C" : "D";
+            lengthNote = `Below 16 points or fewer than 3 clubs; ${SUITS.find(suit => suit.code === minor).name} are the longer minor.`;
+          } else {
+            minor = l.C === 3 ? "C" : "D";
+            lengthNote = `Below 16 points or fewer than 3 clubs; equal-length minors select ${bidText(`1${minor}`)} ${l.C === 3 ? "with exactly 3 clubs" : "when clubs are not exactly 3 cards"}.`;
+          }
+          return { bid: `1${minor}`, reason: `12+ total points, no 5-card major, and no higher-priority opening. ${lengthNote}` };
+        }
+        if (hcp >= 6 && hcp <= 11) {
+          for (const suit of ["H", "S"]) {
+            if (l[suit] >= 8 && suitHcp[suit] >= 4 && suitHcp[suit] > hcp / 2) {
+              return { bid: `4${suit}`, reason: weakReason(suit, "8+") };
+            }
+          }
+          for (const suit of ["H", "S"]) {
+            if (l[suit] === 7 && suitHcp[suit] >= 4 && suitHcp[suit] > hcp / 2) {
+              return { bid: `3${suit}`, reason: weakReason(suit, "exactly 7") };
+            }
+          }
+        }
+        if (hcp >= 6 && hcp <= 11) {
+          for (const suit of ["H", "S"]) {
+            if (l[suit] === 6 && noFourCardSideMajor(suit) && suitHcp[suit] >= 4 && suitHcp[suit] > hcp / 2) {
+              return { bid: `2${suit}`, reason: weakReason(suit, "exactly 6", true) };
+            }
+          }
+        }
+        if (hcp >= 6 && hcp <= 11) {
+          for (const suit of ["C", "D"]) {
+            if (l[suit] >= 8 && suitHcp[suit] >= 4 && suitHcp[suit] > hcp / 2) {
+              return { bid: `4${suit}`, reason: weakReason(suit, "8+") };
+            }
+          }
+          for (const suit of ["C", "D"]) {
+            const requiredLength = suit === "C" ? l[suit] === 6 || l[suit] === 7 : l[suit] === 7;
+            if (requiredLength && (suit !== "C" || noFourCardSideMajor(suit)) && suitHcp[suit] >= 4 && suitHcp[suit] > hcp / 2) {
+              return { bid: `3${suit}`, reason: weakReason(suit, suit === "C" ? "6 or 7" : "exactly 7", suit === "C") };
+            }
+          }
+          if (hcp >= 6 && hcp <= 11 && l.D === 6 && noFourCardSideMajor("D") && suitHcp.D >= 4 && suitHcp.D > hcp / 2) {
+            return { bid: "2D", reason: weakReason("D", "exactly 6", true) };
+          }
+        }
+        return { bid: "Pass", reason: "No opening rule in the supplied chart applies to this hand." };
+      }
+
+      function renderHand() {
+        els.hand.replaceChildren();
+        for (const suit of SUITS) {
+          const row = document.createElement("div");
+          row.className = "suit-row";
+          const icon = document.createElement("div");
+          icon.className = `suit-symbol ${suit.color}`;
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = suit.symbol;
+          const cards = document.createElement("div");
+          const holding = suitCards(hand, suit.code);
+          cards.className = "suit-cards";
+          cards.style.setProperty("--rank-gaps", `${Math.max(0, holding.length - 1) * 2}px`);
+          cards.style.setProperty("--rank-divisor", Math.max(1, holding.length) * 1.15);
+          for (const card of holding) {
+            const rank = document.createElement("span");
+            rank.className = "rank";
+            rank.textContent = card.rank;
+            cards.append(rank);
+          }
+          row.append(icon, cards);
+          els.hand.append(row);
+        }
+        const stats = handStats(hand);
+        els.hcp.textContent = stats.hcp;
+        els.total.textContent = stats.points;
+        els.shape.textContent = SUITS.map(suit => stats.lengths[suit.code]).join("-");
+        els.hand.setAttribute("aria-label", `Your bridge hand. Shape ${SUITS.map(suit => stats.lengths[suit.code]).join(", ")} in spades, hearts, diamonds, clubs.`);
+      }
+
+      function renderBids() {
+        els.grid.replaceChildren();
+        for (const cell of BID_CELLS) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "bid-button";
+          if (cell.suit === "PASS") {
+            button.classList.add("pass");
+            button.textContent = "Pass";
+            button.setAttribute("aria-label", "Bid Pass");
+            button.dataset.bid = "Pass";
+          } else if (cell.suit === "INVALID") {
+            button.classList.add("invalid");
+            button.textContent = "3NT invalid";
+            button.disabled = true;
+            button.title = "3NT is invalid in the supplied opening chart; use 2♣ for the strong opening.";
+            button.setAttribute("aria-label", "3NT is invalid; use 2 clubs");
+          } else if (cell.suit === "NT") {
+            button.textContent = `${cell.level}NT`;
+            button.setAttribute("aria-label", `Bid ${cell.level} notrump`);
+            button.dataset.bid = `${cell.level}NT`;
+          } else {
+            const suit = SUITS.find(item => item.code === cell.suit);
+            button.innerHTML = `${cell.level}<span class="${suit.color === "red" ? "suit-red" : ""}">${suit.symbol}</span>`;
+            button.setAttribute("aria-label", `Bid ${cell.level}${suit.name}`);
+            button.dataset.bid = `${cell.level}${cell.suit}`;
+          }
+          if (button.dataset.bid) button.addEventListener("click", () => submitBid(button.dataset.bid, button));
+          els.grid.append(button);
+        }
+      }
+
+      function updateScore() {
+        const accuracy = answered ? Math.round(correct / answered * 100) : 0;
+        els.score.textContent = `${correct} / ${answered}`;
+        els.accuracy.textContent = `${accuracy}%`;
+        els.fill.style.width = `${accuracy}%`;
+      }
+
+      function setFeedback(state, title, copy, mark) {
+        els.feedback.className = `feedback${state ? ` ${state}` : ""}`;
+        els.feedbackTitle.textContent = title;
+        els.feedbackCopy.textContent = copy;
+        els.feedbackMark.textContent = mark || "";
+      }
+
+      function submitBid(bid, button) {
+        if (!hand || els.grid.querySelector(".bid-button:disabled[data-bid]")) return;
+        const stats = handStats(hand);
+        const answer = chooseOpening(stats);
+        const isCorrect = bid === answer.bid;
+        answered += 1;
+        if (isCorrect) correct += 1;
+        updateScore();
+        els.grid.querySelectorAll(".bid-button").forEach(item => { item.disabled = true; });
+        button.classList.add("picked");
+        const text = bidText(answer.bid);
+        setFeedback(
+          isCorrect ? "correct" : "incorrect",
+          isCorrect ? "That’s the right call!" : `Not quite — the answer is ${text}.`,
+          isCorrect ? answer.reason : `Rule for ${text}: ${answer.reason}`,
+          isCorrect ? "✓" : "↻"
+        );
+      }
+
+      function newDeal() {
+        const targetRoll = Math.random();
+        const targetBucket = targetRoll < 0.15
+          ? "PASS"
+          : targetRoll < 0.70
+            ? "1"
+            : targetRoll < 0.85
+              ? "2"
+              : targetRoll < 0.95
+                ? "3"
+                : "4";
+
+        let answer;
+        do {
+          hand = dealHand();
+          answer = chooseOpening(handStats(hand));
+          const level = answer.bid === "Pass" ? 0 : parseInt(answer.bid, 10);
+          const matchesTarget = targetBucket === "PASS"
+            ? level === 0
+            : level === parseInt(targetBucket, 10);
+          if (matchesTarget) break;
+        } while (true);
+
+        round += 1;
+        renderHand();
+        renderBids();
+        els.round.textContent = `Hand ${round}`;
+        setFeedback("", "Your call?", "Choose a bid above to see how it matches the opening rules.", "");
+      }
+
+      document.getElementById("deal-button").addEventListener("click", newDeal);
+      document.getElementById("reset-button").addEventListener("click", () => {
+        correct = 0;
+        answered = 0;
+        updateScore();
+      });
+      document.getElementById("rules-open").addEventListener("click", () => {
+        els.modal.hidden = false;
+        document.getElementById("rules-close").focus();
+      });
+      document.getElementById("rules-close").addEventListener("click", () => {
+        els.modal.hidden = true;
+        document.getElementById("rules-open").focus();
+      });
+      els.modal.addEventListener("click", event => {
+        if (event.target === els.modal) els.modal.hidden = true;
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !els.modal.hidden) els.modal.hidden = true;
+      });
+
+      newDeal();
+    })();
+  </script>
+</body>
+</html>

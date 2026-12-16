@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bridge Practice Apps</title>
+  <style>
+    :root { color-scheme: light; --ink:#20233a; --muted:#767991; --purple:#6b55db; --shadow:0 18px 55px rgba(58,45,114,.13); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-width:320px; min-height:100dvh; background:radial-gradient(ellipse at 10% 12%,rgba(255,214,223,.65),transparent 34%),radial-gradient(ellipse at 92% 84%,rgba(188,239,218,.68),transparent 35%),#f5f2ff; color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width:min(760px,100%); min-height:100dvh; margin:auto; padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom)); display:grid; align-content:center; }
+    .brand { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+    .brand-mark { width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:var(--purple);color:white;font-size:22px;box-shadow:0 7px 16px rgba(107,85,219,.22); }
+    .brand-title { font-size:14px;font-weight:850; }.brand-subtitle { color:var(--muted);font-size:10px;margin-top:1px; }
+    h1 { margin:12px 0 6px;font-size:clamp(26px,7vw,42px);letter-spacing:-1.5px; }
+    .intro { margin:0 0 20px;color:var(--muted);font-size:14px; }
+    .menu { display:grid;grid-template-columns:1fr 1fr;gap:14px; }
+    .app-card { min-height:230px;padding:20px;border:1px solid rgba(255,255,255,.85);border-radius:22px;background:rgba(255,254,250,.94);box-shadow:var(--shadow);text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;transition:.15s ease; }
+    .app-card:hover { transform:translateY(-3px);border-color:#b7adef; }
+    .card-icon { width:50px;height:50px;display:grid;place-items:center;border-radius:15px;background:#f0edff;color:var(--purple);font-size:29px; }
+    .reply .card-icon { background:#e8f7ed;color:#28774e; }
+    .app-card h2 { margin:18px 0 5px;font-size:21px;letter-spacing:-.5px; }
+    .app-card p { margin:0;color:var(--muted);font-size:12px;line-height:1.45; }
+    .open { margin-top:16px;font-size:11px;font-weight:850;color:var(--purple); }.reply .open { color:#28774e; }
+    @media(max-width:560px){main{align-content:start}.menu{grid-template-columns:1fr}.app-card{min-height:165px}.app-card h2{margin-top:12px}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><div class="brand-mark">♠</div><div><div class="brand-title">Bridge Practice</div><div class="brand-subtitle">Choose a trainer</div></div></div>
+    <h1>What will you practice?</h1>
+    <p class="intro">Choose a trainer for the bidding practice you want.</p>
+    <div class="menu">
+      <a class="app-card" href="bridge-bid-trainer.html">
+        <div><div class="card-icon">♣</div><h2>Opening Bid Coach</h2><p>Deal a 13-card South hand and choose the correct opening call.</p></div>
+        <div class="open">Open opening trainer →</div>
+      </a>
+      <a class="app-card reply" href="bridge-reply-trainer.html">
+        <div><div class="card-icon">♥</div><h2>Reply Bid Coach</h2><p>See a partner opening and practice the responder's North hand bid.</p></div>
+        <div class="open">Open reply trainer →</div>
+      </a>
+      <a class="app-card reply" href="bridge-reply-trainer.html?practice=weak-two">
+        <div><div class="card-icon">♦</div><h2>Weak Two Reply Coach</h2><p>Practice South's replies to North's weak 2♦, 2♥, or 2♠ openings.</p></div>
+        <div class="open">Open weak two trainer →</div>
+      </a>
+      <a class="app-card reply" href="bridge-reply-trainer.html?practice=weak-three">
+        <div><div class="card-icon">♠</div><h2>Weak Three Reply Coach</h2><p>Practice South's replies to North's weak 3♣, 3♦, 3♥, or 3♠ openings.</p></div>
+        <div class="open">Open weak three trainer →</div>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
