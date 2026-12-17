@@ -41,6 +41,8 @@
     .feedback{min-height:96px}.feedback-title{font-size:16px}.feedback-mark{font-size:20px}.feedback-copy{font-size:15px}
     @media(max-width:700px){.feedback{height:84px;min-height:84px;overflow:auto}.feedback-title{font-size:14px}.feedback-mark{font-size:17px}.feedback-copy{font-size:13px}}
     @media(max-width:700px) and (max-height:740px){.feedback{height:60px;min-height:60px}}
+    .feedback{flex:1 1 0;height:auto;min-height:0;margin-top:6px;overflow:auto}.feedback-copy{font-size:20px}
+    @media(max-width:700px){.feedback-copy{font-size:18px}}
   </style>
 </head>
 <body>
@@ -63,7 +65,7 @@
       <section class="panel bid-panel">
         <div class="section-heading"><div><div class="panel-kicker">Responder practice</div><h2>Choose your reply</h2></div><span class="round-chip" id="round-chip">Hand 1</span></div>
         <div class="bid-grid" id="bid-grid"></div>
-        <div class="feedback" id="feedback"><div class="feedback-top"><span class="feedback-title" id="feedback-title">Your reply?</span><span class="feedback-mark" id="feedback-mark"></span></div><p class="feedback-copy" id="feedback-copy">Choose South's reply to North's opening bid.</p></div>
+        <div class="feedback" id="feedback" tabindex="0"><div class="feedback-top"><span class="feedback-title" id="feedback-title">Your reply?</span><span class="feedback-mark" id="feedback-mark"></span></div><p class="feedback-copy" id="feedback-copy">Choose South's reply to North's opening bid.</p></div>
         <p class="helper">North's opening bid is shown; North's hand remains hidden. Double needs an opponent bid.</p>
       </section>
     </div>

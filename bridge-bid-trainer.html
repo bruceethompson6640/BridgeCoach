@@ -386,6 +386,10 @@
       .feedback { height: 54px; min-height: 54px; }
     }
 
+    .feedback { flex: 1 1 0; height: auto; min-height: 0; margin-top: 6px; overflow: auto; }
+    .feedback-copy { font-size: 22px; }
+    @media (max-width: 700px) { .feedback-copy { font-size: 19px; } }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
@@ -479,7 +483,7 @@
           <span class="round-chip" id="round-chip">Hand 1</span>
         </div>
         <div class="bid-grid" id="bid-grid" role="group" aria-label="Opening bids"></div>
-        <div class="feedback" id="feedback" aria-live="polite">
+        <div class="feedback" id="feedback" aria-live="polite" tabindex="0">
           <div class="feedback-top">
             <span class="feedback-title" id="feedback-title">Your call?</span>
             <span class="feedback-mark" id="feedback-mark"></span>
