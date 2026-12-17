@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bridge Reply Rules - Coach Ruleset</title>
+  <style>
+    :root { color: #20233a; font: 8.5pt/1.32 Arial, Helvetica, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 190mm; padding: 8mm 0; }
+    h1 { margin: 0; font-size: 22pt; }
+    h2 { margin: 12px 0 5px; color: #4f3bc1; font-size: 12pt; break-after: avoid; }
+    h3 { margin: 10px 0 4px; color: #4f3bc1; font-size: 10pt; break-after: avoid; }
+    .subtitle { margin: 4px 0 10px; color: #60647a; }
+    .summary { margin: 0 0 8px; padding: 8px 10px; border-left: 4px solid #6b55db; background: #f3f0ff; }
+    table { width: 100%; border-collapse: collapse; margin: 0 0 8px; }
+    th { padding: 6px 7px; background: #6b55db; color: #fff; text-align: left; }
+    td { padding: 4px 6px; border: 1px solid #dcd9e5; vertical-align: top; }
+    tbody tr:nth-child(even) { background: #f7f6fa; }
+    td:first-child { width: 20%; font-weight: 700; }
+    tr { break-inside: avoid; }
+    .note { margin: 7px 0; padding: 8px 10px; border-radius: 6px; background: #f3f0ff; }
+    .warning { background: #fff2d6; color: #70551b; }
+    .page-break { break-before: page; page-break-before: always; }
+    ul { margin: 4px 0 7px 18px; padding: 0; }
+    li { margin: 2px 0; }
+    footer { margin-top: 10px; color: #73768a; font-size: 7.5pt; }
+    @page { size: A4; margin: 12mm; }
+    @media print { body { padding: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Bridge Reply Rules</h1>
+  <p class="subtitle">Reply Bid Coach · Rules as implemented · Updated December 2026</p>
+  <p class="summary"><strong>Scope:</strong> South responds to North's displayed opening using South's hand. North and South are dealt disjoint 13-card hands from the same shuffled deck. North's hand is hidden; Reply Coach redeals if North would Pass. Weak Two Reply Coach instead redeals until North opens 2♦, 2♥, or 2♠; Weak Three Reply Coach redeals until North opens 3♣, 3♦, 3♥, or 3♠. South's hand is not point-filtered.</p>
+  <p>North opens 2NT with a balanced 20-21 HCP hand, or 2♣ with 22+ HCP or an unbalanced hand with a 6+ card suit, at most 4 losers, and at least 4 quick tricks. Natural one-level suit openings require 12+ total points when no higher-priority opening qualifies. Weak 2♦/2♥/2♠ and 3♣ require 6-10 HCP; weak 3♦/3♥/3♠ and four-level suit openings require 5-9 HCP. Weak 2♦ and 3♣ require fewer than 4 cards in each major; weak 2♥ requires fewer than 4 spades, and 2♠ fewer than 4 hearts. Estimated tricks are counted separately from losers and quick tricks.</p>
+  <p><strong>Losers:</strong> Count each missing A, K or Q among the first three cards of a suit, up to its length: a void has 0 losers, a singleton missing the ace 1, and a doubleton missing the ace and/or king up to 2. <strong>Quick tricks:</strong> Per suit count AK as 2, AQ as 1½, A as 1, KQ as 1, or a guarded K as ½; add suit totals. The loser count assumes a fit and is an approximation, not a guarantee of playing tricks.</p>
+
+  <h2>Replies to 1♣</h2>
+  <table><thead><tr><th>Reply</th><th>Implemented rule</th></tr></thead><tbody>
+    <tr><td>1♦</td><td>6+ HCP and either 4+ diamonds, or 13+ total points with 3+ diamonds; forcing bid.</td></tr>
+    <tr><td>1♥</td><td>6+ HCP and either 4 hearts with 4 or fewer spades, or 5+ hearts longer than spades.</td></tr>
+    <tr><td>1♠</td><td>6+ HCP and either 4 spades with 3 or fewer hearts, or 5+ spades at least as long as hearts.</td></tr>
+    <tr><td>1NT</td><td>6-10 HCP and fewer than 4 cards in each major; or 11-12 total points if no other reply to 1♣ qualifies.</td></tr>
+    <tr><td>2♣</td><td>Inverted minor: 10+ HCP, 5+ clubs, and fewer than 4 cards in each major.</td></tr>
+    <tr><td>2♦ / 2♥ / 2♠</td><td>Very weak: 2-6 HCP, exactly 6 cards in the bid suit, no fixed 4+ suit-HCP minimum, and strictly more than half of the hand's HCP in that suit.</td></tr>
+    <tr><td>2NT</td><td>11-12 HCP, balanced, fewer than 4 cards in each major, and a stopper in at least one major suit.</td></tr>
+    <tr><td>3♣</td><td>Weak inverted minor: 0-6 HCP, 5+ clubs, and fewer than 4 cards in each major.</td></tr>
+    <tr><td>3♦ / 3♥ / 3♠</td><td>3-7 HCP, 7+ cards in the bid suit, and strictly more than half of the hand's HCP in that suit.</td></tr>
+    <tr><td>3NT</td><td>Reserved for Partnership Convention</td></tr>
+    <tr><td>Pass</td><td>Fallback when no earlier reply rule applies.</td></tr>
+  </tbody></table>
+
+  <h2>Replies to 1♦</h2>
+  <table><thead><tr><th>Reply</th><th>Implemented rule</th></tr></thead><tbody>
+    <tr><td>1♥</td><td>6+ HCP and either 4 hearts with 4 or fewer spades, or 5+ hearts longer than spades. A 4-4 major fit therefore responds 1♥.</td></tr>
+    <tr><td>1♠</td><td>6+ HCP and either 4 spades with 3 or fewer hearts, or 5+ spades at least as long as hearts.</td></tr>
+    <tr><td>1NT</td><td>6-12 HCP and fewer than 4 cards in each major; qualifying 2NT and 2/1 game-force responses take precedence.</td></tr>
+    <tr><td>2♣</td><td>2/1 game force: 13+ total points with 4+ clubs, or 16+ total points with fewer than 4 diamonds; fewer than 5 cards in each major.</td></tr>
+    <tr><td>2♦</td><td>Strong inverted minor: no 4-card major, 10+ HCP, and 4+ diamonds.</td></tr>
+    <tr><td>2♥ / 2♠</td><td>Very weak: 2-6 HCP, exactly 6 cards in the bid suit, no fixed 4+ suit-HCP minimum, and strictly more than half of the hand's HCP in that suit.</td></tr>
+    <tr><td>2NT</td><td>11-12 HCP, balanced, fewer than 4 cards in each major, and a stopper in at least one major suit; a qualifying game-force 2♣ takes precedence.</td></tr>
+    <tr><td>3♣</td><td>3-7 HCP, 6+ clubs, and strictly more than half of the hand's HCP in clubs.</td></tr>
+    <tr><td>3♦</td><td>Weak inverted minor: 0-6 HCP, 5+ diamonds, and fewer than 4 cards in each major.</td></tr>
+    <tr><td>3♥ / 3♠</td><td>3-7 HCP, 7+ cards in the bid suit, and strictly more than half of the hand's HCP in that suit.</td></tr>
+    <tr><td>3NT</td><td>Reserved for Partnership Convention</td></tr>
+    <tr><td>Pass</td><td>Fallback when no earlier reply rule applies.</td></tr>
+  </tbody></table>
+
+  <section class="page-break">
+    <h2>Replies to 1♥</h2>
+    <table><thead><tr><th>Reply</th><th>Implemented rule</th></tr></thead><tbody>
+      <tr><td>1♠</td><td>6+ HCP and any of: 4+ spades with fewer than 3 hearts; 4 spades with 3 hearts and 11+ total points; or 5+ spades.</td></tr>
+      <tr><td>1NT</td><td>2/1 game-force style: 6-12 total points and fewer than 3 hearts, or exactly 3 hearts with 10-12 total points.</td></tr>
+      <tr><td>2♣</td><td>13+ total points, 4+ clubs, and fewer than 5 spades; or, only if no other reply qualifies, 13+ total points and exactly 3 clubs. If both 2♣ and 2♦ qualify, choose the longer minor, or 2♣ with equal lengths.</td></tr>
+      <tr><td>2♦</td><td>13+ total points, 4+ diamonds, and fewer than 5 cards in each major. If both 2♣ and 2♦ qualify, choose the longer minor, or 2♣ with equal lengths.</td></tr>
+      <tr><td>2♥</td><td>6-10 HCP and 3+ hearts.</td></tr>
+      <tr><td>2♠</td><td>Very weak: 2-6 HCP, exactly 6 spades, no fixed 4+ suit-HCP minimum, and strictly more than half of the hand's HCP in spades.</td></tr>
+      <tr><td>2NT</td><td>Jacoby 2NT: 13+ support points and 4+ hearts; weak-freak raises and shortness bids take precedence.</td></tr>
+      <tr><td>3♣</td><td>3-7 HCP, 6+ clubs, and strictly more than half of the hand's HCP in clubs.</td></tr>
+      <tr><td>3♦</td><td>3-7 HCP, 7+ diamonds, and strictly more than half of the hand's HCP in diamonds.</td></tr>
+      <tr><td>3♥</td><td>10-12 support points, 6+ HCP, and 4+ hearts.</td></tr>
+      <tr><td>3♠</td><td>3-7 HCP, 7+ spades, and strictly more than half of the hand's HCP in spades.</td></tr>
+      <tr><td>3NT</td><td>Reserved for Partnership Convention</td></tr>
+      <tr><td>4♣ / 4♦</td><td>11-15 HCP, 4+ hearts, and a singleton or void in the bid suit. If multiple short suits qualify, clubs are shown first.</td></tr>
+      <tr><td>4♥</td><td>Weak freak: 6-8 HCP, 5+ hearts, and either 7+ hearts, at most 1 spade, or a diamond or club void.</td></tr>
+      <tr><td>Pass</td><td>Fallback when no earlier reply rule applies.</td></tr>
+    </tbody></table>
+
+    <h2>Replies to 1♠</h2>
+    <table><thead><tr><th>Reply</th><th>Implemented rule</th></tr></thead><tbody>
+      <tr><td>1NT</td><td>2/1 game-force style: 6-12 total points and fewer than 3 spades, or exactly 3 spades with 10-12 total points.</td></tr>
+      <tr><td>2♣</td><td>13+ total points, 4+ clubs, and fewer than 5 hearts; or, only if no other reply qualifies, 13+ total points and exactly 3 clubs. If both 2♣ and 2♦ qualify, choose the longer minor, or 2♣ with equal lengths.</td></tr>
+      <tr><td>2♦</td><td>13+ total points, 4+ diamonds, and fewer than 5 cards in each major. If both 2♣ and 2♦ qualify, choose the longer minor, or 2♣ with equal lengths.</td></tr>
+      <tr><td>2♥</td><td>2/1 game force: 13+ total points, 5+ hearts, and fewer than 5 spades.</td></tr>
+      <tr><td>2♠</td><td>6-9 HCP and 3+ spades.</td></tr>
+      <tr><td>2NT</td><td>Jacoby 2NT: 13+ support points and 4+ spades; weak-freak raises and shortness bids take precedence.</td></tr>
+      <tr><td>3♣</td><td>8-10 HCP, 6+ clubs, and strictly more than half of the hand's HCP in clubs.</td></tr>
+      <tr><td>3♦</td><td>8-10 HCP, 7+ diamonds, and strictly more than half of the hand's HCP in diamonds.</td></tr>
+      <tr><td>3♥</td><td>8-10 HCP, 7+ hearts, and strictly more than half of the hand's HCP in hearts.</td></tr>
+      <tr><td>3♠</td><td>10-12 support points, 6+ HCP, and 4+ spades.</td></tr>
+      <tr><td>3NT</td><td>Reserved for Partnership Convention</td></tr>
+      <tr><td>4♣ / 4♦ / 4♥</td><td>11-15 HCP, 4+ spades, and a singleton or void in the bid suit. If multiple short suits qualify, show clubs before diamonds before hearts.</td></tr>
+      <tr><td>4♠</td><td>Weak freak: 6-7 HCP, 5+ spades, and a singleton or void in a side suit.</td></tr>
+      <tr><td>Pass</td><td>Fallback when no earlier reply rule applies.</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="page-break">
+    <h2>Replies to 1NT</h2>
+    <table><thead><tr><th>Reply</th><th>Implemented rule</th></tr></thead><tbody>
+      <tr><td>2♣</td><td>Use Stayman with 8+ HCP and 4+ cards in at least one major. Stayman takes precedence over all two-level transfers; qualifying four-level replies take precedence over Stayman.</td></tr>
+      <tr><td>2♦ / 2♥</td><td>With 5+ hearts and fewer spades, transfer to hearts with 2♦. With 5+ spades and equal or fewer hearts, transfer to spades with 2♥. Transfers have no minimum points. Qualifying Stayman and four-level replies take priority.</td></tr>
+      <tr><td>2♠</td><td>Minor-suit transfer: 0+ HCP, 6+ clubs or 6+ diamonds, and fewer than 5 cards in each major. Selected only if no other bid qualifies.</td></tr>
+      <tr><td>2NT</td><td>8-9 HCP and balanced.</td></tr>
+      <tr><td>3NT</td><td>10-15 HCP and fewer than 5 cards in each major.</td></tr>
+      <tr><td>4♣</td><td>16+ HCP; Gerber. A qualifying 4NT takes precedence. Qualifying 4-level bids take precedence over all lower-level replies.</td></tr>
+      <tr><td>4♦ / 4♥</td><td>10-15 HCP and 6+ hearts or spades respectively; Texas-style transfers. A qualifying 4♥ takes precedence over the other transfers.</td></tr>
+      <tr><td>4♠</td><td>12-15 HCP and 6+ clubs; extended Texas-style transfer.</td></tr>
+      <tr><td>4NT</td><td>16-17 HCP and balanced.</td></tr>
+    </tbody></table>
+
+    <h2>Replies to 2-level suit openings</h2>
+    <table><thead><tr><th>Reply</th><th>Implemented rule</th></tr></thead><tbody>
+      <tr><td>2♦ after 2♣</td><td>Obligatory relay.</td></tr>
+      <tr><td>2♥ after 2♦</td><td>12+ total points and 5+ hearts; forcing.</td></tr>
+      <tr><td>2♠ after 2♦ or 2♥</td><td>12+ total points and 5+ spades; forcing.</td></tr>
+      <tr><td>2NT after 2♦ / 2♥ / 2♠</td><td>Forcing waiting bid: responder's HCP plus cards in opener's suit totals 17 or more. Asks Opener to respond with 'Features' describing hand for further bidding.</td></tr>
+      <tr><td>3♦ / 3♥ / 3♠</td><td>After the corresponding opening: exactly 3-card support and 6-13 total points, or 4+ card support and 0-5 total points.</td></tr>
+      <tr><td>3NT after 2♦ / 2♥ / 2♠</td><td>Reserved for Partner agreement. See 2NT for 3NT bidding interest.</td></tr>
+      <tr><td>4♦ / 4♥ / 4♠</td><td>After the corresponding opening: 4+ card support and 6-13 total points.</td></tr>
+      <tr><td>4NT</td><td>After 2♦ / 2♥ / 2♠: 2+ card support, a first- or second-round control in every side suit, and either 20+ HCP, or an estimated 8+ tricks, at least 4 quick tricks, and fewer than 4 losers in responder's hand; Blackwood.</td></tr>
+      <tr><td>Pass</td><td>No other reply qualifies.</td></tr>
+    </tbody></table>
+    <p>After 2♦ / 2♥ / 2♠, priority is 4NT, forcing 2NT, support raises, then new suits; choose 2♠ over 2♥ when both qualify. A side-suit control is an ace, a guarded king, a singleton, or a void. Estimated tricks count each ace, king with at least two cards in its suit, queen with at least three, and jack with at least four, plus one for each card beyond four in a suit.</p>
+  </section>
+
+  <section class="page-break">
+    <h2>Replies to 2NT</h2>
+    <table><thead><tr><th>Reply</th><th>Implemented rule</th></tr></thead><tbody>
+      <tr><td>3♣</td><td>Stayman: 5+ HCP and 4+ cards in at least one major. With 4+ cards in both majors, 3♣ takes precedence over the heart and spade transfers; otherwise, qualifying transfers are checked before the one-major Stayman fallback.</td></tr>
+      <tr><td>3♦</td><td>5+ hearts, fewer spades than hearts, and 0+ points; heart transfer.</td></tr>
+      <tr><td>3♥</td><td>5+ spades, fewer or equal hearts than spades, and 0+ HCP; spade transfer.</td></tr>
+      <tr><td>3NT</td><td>Balanced, 5-10 HCP, and fewer than 4 cards in each major. Takes precedence over higher-level replies.</td></tr>
+      <tr><td>4♣</td><td>11+ total points; Gerber, if no other response to 2NT qualifies.</td></tr>
+      <tr><td>4NT</td><td>Exactly 12 HCP and balanced; invite 6NT.</td></tr>
+      <tr><td>5NT</td><td>Exactly 16 HCP; invite 7NT.</td></tr>
+      <tr><td>6NT</td><td>13-15 HCP.</td></tr>
+      <tr><td>7NT</td><td>17+ HCP and balanced.</td></tr>
+      <tr><td>Pass</td><td>Fallback when no earlier reply rule applies.</td></tr>
+    </tbody></table>
+
+    <h2>Replies to 3-level suit openings</h2>
+    <table><thead><tr><th>Reply</th><th>Implemented rule</th></tr></thead><tbody>
+      <tr><td>3NT after 3♣ / 3♦</td><td>13+ total points and stoppers in all suits except opener's minor.</td></tr>
+      <tr><td>3NT after 3♥ / 3♠</td><td>13+ total points, stoppers in the other suits, and 2 or fewer cards in opener's suit.</td></tr>
+      <tr><td>3♥ / 3♠ after 3♣ / 3♦</td><td>5+ cards in the new major and 15+ total points.</td></tr>
+      <tr><td>3♠ after 3♥</td><td>5+ spades, 2 or fewer hearts, and 15+ total points.</td></tr>
+      <tr><td>4♣ / 4♦</td><td>After the corresponding minor opening: 2-3 card support and 10+ total points; non-forcing closeout bid.</td></tr>
+      <tr><td>4♥ / 4♠</td><td>After the corresponding major opening: 3+ card support and 10+ total points; non-forcing closeout bid.</td></tr>
+      <tr><td>5♣ / 5♦</td><td>After the corresponding minor opening: 4+ card support and 3+ estimated tricks in responder's hand.</td></tr>
+      <tr><td>4NT</td><td>After 3♣ / 3♦ / 3♥ / 3♠: 2+ card support, a first- or second-round control in every side suit, and either 20+ HCP, or an estimated 8+ tricks, at least 4 quick tricks, and fewer than 4 losers in responder's hand; Blackwood.</td></tr>
+      <tr><td>Pass</td><td>No other reply qualifies.</td></tr>
+    </tbody></table>
+    <p>After 3♣ / 3♦ / 3♥ / 3♠, priority is 4NT, qualifying 4♥ / 4♠ bids, then 3NT, other support raises, then new suits. Choose 3♠ over 3♥ when both new majors qualify. Estimated tricks count each ace, king with at least two cards in its suit, queen with at least three, and jack with at least four, plus one for each card beyond four in a suit.</p>
+
+    <h2>Replies to 4-level suit openings</h2>
+    <table><thead><tr><th>Reply</th><th>Implemented rule</th></tr></thead><tbody>
+      <tr><td>4♥ / 4♠ after 4♣ / 4♦</td><td>15+ total points, 7+ cards in the new major, and at most 2 cards in opener's minor; natural, to play.</td></tr>
+      <tr><td>4NT after 4♣ / 4♦</td><td>15+ HCP, 2+ cards including the ace or king in opener's minor, a stopper and a first- or second-round control in every side suit, and 4+ quick tricks outside opener's suit; natural, to play, not Blackwood.</td></tr>
+      <tr><td>5♣ / 5♦ after the corresponding minor</td><td>4+ cards in opener's minor and 4+ quick tricks outside that suit; to play.</td></tr>
+      <tr><td>4NT after 4♥ / 4♠</td><td>Blackwood: 2+ cards in opener's major, 20+ HCP, 4+ quick tricks, at most 4 losers, no void, and a first- or second-round control in every side suit.</td></tr>
+      <tr><td>4♠ after 4♥</td><td>15+ total points, 7+ spades, and at most 2 hearts; natural, to play.</td></tr>
+      <tr><td>Manual review</td><td>If no listed bid qualifies and responder has 20+ HCP, the hand is not scored; deal again.</td></tr>
+      <tr><td>Pass</td><td>Otherwise.</td></tr>
+    </tbody></table>
+    <p>After a minor opening, priority is a new major, natural 4NT, then the minor raise. After a major opening, priority is Blackwood 4NT, then 4♠ over 4♥. For 4NT after a 2-, 3- or 4-level suit opening, a side-suit control is an ace, a guarded king, a singleton, or a void. After a 4-level major, the separate no-void rule still applies; after a 4-level minor, every side suit must also have a stopper. These conservative checks do not guarantee game or slam.</p>
+
+    <h2>Counting, precedence, and bid legality</h2>
+    <table><thead><tr><th>Topic</th><th>Coach behavior</th></tr></thead><tbody>
+      <tr><td>Points</td><td>Unless a condition specifies HCP or support points, “points” means HCP plus one distribution point for each card beyond four in each suit. HCP: A=4, K=3, Q=2, J=1.</td></tr>
+      <tr><td>Support points</td><td>After 1♥ or 1♠ with 4+ cards in opener's major, count HCP plus 1 for each side-suit doubleton, 2 for each singleton, and 3 for each void; do not add length points. Only the specified three-level major raises and Jacoby 2NT use this count. Other rules retain their stated point counts. The hand display shows support points when applicable.</td></tr>
+      <tr><td>Balanced</td><td>Only 4-3-3-3, 4-4-3-2, or 5-3-3-2, regardless of suit order.</td></tr>
+      <tr><td>Majority HCP</td><td>The bid suit must contain strictly more than half the total HCP in the 13-card hand being evaluated. Distribution points are excluded; HCP from the other hands are not included.</td></tr>
+      <tr><td>Stopper</td><td>An ace, a king with at least one other card, a queen with at least two others, a jack with at least three others, or a ten with at least four others in the same suit. After 1♣ or 1♦, 2NT requires a stopper in at least one major.</td></tr>
+      <tr><td>Suit value</td><td>Suit length plus one for each A/K/Q/J in that suit. Used as a proxy for other stopper/value tests because opponents' cards are not modeled.</td></tr>
+      <tr><td>Selection</td><td>After a 1-level suit opening, 3NT is reserved for partnership convention and is not selected by the coach. After 1♦, 2♦ support takes priority over 2♣ with 13-15 HCP, a balanced hand, 4 diamonds, fewer than 4 cards in each major, fewer than 5 clubs, and stoppers in all unbid suits. Otherwise, a qualifying one-level major-suit response is selected before any qualifying 2/1 game-force response. Qualifying 2NT and 2/1 game-force responses take precedence over 1NT. After 1♦, a qualifying game-force 2♣ takes precedence over 2NT; after a major opening, Jacoby 2NT is a support response and takes precedence over 2/1 game-force responses. After a major opening, if both 2♣ and 2♦ qualify, choose the longer minor, or 2♣ with equal lengths. After 1♣ or 1♦, qualifying 2- and 3-level raises of the opened minor take precedence over 1NT and 2NT. Matching major-suit support (including weak freaks) is checked before non-support calls, except for the 2-, 3- and 4-level-opening priorities above. Natural major-suit responses are checked before weak new-minor calls. When multiple weak bids in one suit qualify at different levels, the higher-level call is selected. After a major opening, 2♣ with exactly 3 clubs is checked only after all other replies; after 1♥, an otherwise-qualifying 2♦ response also remains ahead of this fallback. After 1NT, every qualifying 4-level bid takes precedence over lower-level replies; 4NT with 16-17 HCP and a balanced hand takes precedence over 4♣ Gerber, which requires 16+ HCP. The spade Texas transfer takes precedence over other transfers. Stayman 2♣ requires 8+ HCP and 4+ cards in at least one major and takes precedence over all two-level transfers. Otherwise, transfer to the longer major, or to spades with equal majors of 5+ cards.</td></tr>
+      <tr><td>Insufficient bids</td><td>A non-Pass reply at or below North's opening in bridge rank (level, then ♣, ♦, ♥, ♠, NT) is marked “Insufficient Bid.” It is not scored and the same deal remains for another guess. Pass is not treated as insufficient.</td></tr>
+      <tr><td>Unavailable calls</td><td>1♣ is not in the responder choice grid. Double is disabled because no opponent bid is modeled.</td></tr>
+    </tbody></table>
+    <p class="note warning"><strong>Implementation note:</strong> These tables describe the coach's current first-match logic. They document its deterministic tie-breaks and disclosed proxies; they do not add unmodeled opponent hands or overcalls.</p>
+  </section>
+  <section class="page-break">
+    <h2>Reply Bid Coach P-chart (precedence)</h2>
+    <p>For North's opening, read left to right and select the first qualifying response. Qualifications and scoring terms are defined in the preceding tables. Arrows indicate selection order, not bid level or strength.</p>
+    <table>
+      <thead><tr><th>North opens</th><th>Response selection order</th></tr></thead>
+      <tbody>
+        <tr><td>1♣</td><td>1♥ → 1♠ → weak 3♥ → weak 3♠ → weak 2♦ → weak 2♥ → weak 2♠ → weak 3♦ → 1♦ → strong 2♣ → weak 3♣ → 2NT → 1NT → Pass.</td></tr>
+        <tr><td>1♦</td><td>2♦ support exception → 1♥ → 1♠ → weak 3♥ → weak 3♠ → weak 2♥ → weak 2♠ → early weak 3♣* → game-force 2♣ (16+ exception: fewer than 4♦) → strong 2♦ → 2NT → 1NT** → weak 3♣ → weak 3♦ → Pass.</td></tr>
+        <tr><td>1♥</td><td>Weak-freak 4♥ → shortness 4♣ → 4♦ → 3♥ support → Jacoby 2NT (13+ support points, 4+ hearts) → 2♥ → 1♠ → weak 3♠ → weak 2♠ → early weak 3♣ / 3♦* → 1NT → game-force 2♣ / 2♦ → remaining weak 3♣ / 3♦ → three-club 2♣ fallback → Pass.</td></tr>
+        <tr><td>1♠</td><td>Weak-freak 4♠ → shortness 4♣ → 4♦ → 4♥ → 3♠ support → Jacoby 2NT (13+ support points, 4+ spades) → 2♠ → weak 3♥ → game-force 2♥ → early weak 3♣ / 3♦* → 1NT → game-force 2♣ / 2♦ → remaining weak 3♣ / 3♦ → three-club 2♣ fallback → Pass.</td></tr>
+        <tr><td>1NT</td><td>4NT (16-17 HCP, balanced) → 4♣ (16+ HCP) → 4♥ → 4♦ → 4♠ (12-15 HCP, 6+ clubs) → 2♣ Stayman (8+ HCP, 4+ in a major) → major transfer → 2NT → 3NT → 2♠ minor transfer (0+ HCP, 6+ clubs or diamonds, no 5-card major).</td></tr>
+        <tr><td>2♣</td><td>2♦ obligatory.</td></tr>
+        <tr><td>2♦ / 2♥ / 2♠</td><td>4NT → forcing 2NT → support raise → new suit (2♠ before 2♥) → Pass.</td></tr>
+        <tr><td>2NT</td><td>Both-majors Stayman → heart transfer (5+ hearts, longer than spades) → spade transfer (5+ spades, at least as long as hearts) → other Stayman → 3NT (5-10 HCP) → 4NT → 5NT → 6NT → 7NT → 4♣ fallback (11+ total points) → Pass.</td></tr>
+        <tr><td>3-level suit</td><td>4NT → qualifying 4♥ / 4♠ bids → 3NT → other support raises → new suit (3♠ before 3♥) → Pass.</td></tr>
+        <tr><td>4♣ / 4♦</td><td>New major → natural 4NT → minor raise → manual review or Pass.</td></tr>
+        <tr><td>4♥ / 4♠</td><td>Blackwood 4NT → 4♠ after 4♥ → manual review or Pass.</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><strong>One-level suit openings:</strong> 3NT is reserved for partnership convention. After 1♦, the 2♦ support exception applies with 13-15 HCP, a balanced hand, 4 diamonds, fewer than 4 cards in each major, fewer than 5 clubs, and stoppers in all unbid suits; otherwise, game-force 2♣ is checked before 2♦ support. After a major opening, weak-freak raises precede shortness bids, which precede Jacoby 2NT; Jacoby precedes 2/1 game-force replies. If the support rules do not qualify, the remaining reply rules still apply. When both game-force 2♣ and 2♦ qualify, choose the longer minor, or 2♣ when equal.</p>
+    <p class="note">* After 1♥ or 1♠, qualifying weak 3♣ and 3♦ replies are checked before 1NT when the hand has 13+ total points and fewer than 5 cards in each major; otherwise the later weak minor check applies. The early weak 3♣ check after 1♦ has the same extra point and shape requirements. ** After 1♦, a qualifying weak 3♦ support raise is protected from 1NT by the support check. After a four-level opening, if no bid qualifies and responder has 20+ HCP, manual review replaces Pass; the hand is not scored.</p>
+    <p class="note">After 1NT, the four-level checks above precede lower bids. Stayman takes precedence over all two-level transfers with 8+ HCP and 4+ cards in a major; otherwise transfer to the longer major, or to spades when both majors have 5+ equal lengths. The implemented 2NT and 3NT ranges use HCP. The 1NT row omits the coach's fallback behavior.</p>
+    <footer>Bridge Reply Bid Coach · Rules documentation generated from current program logic · December 2026</footer>
+  </section>
+</body>
+</html>

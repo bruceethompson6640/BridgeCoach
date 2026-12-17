@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bridge Opening Rules - Coach Ruleset</title>
+  <style>
+    :root { color: #20233a; font: 9pt/1.35 Arial, Helvetica, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 190mm; padding: 9mm 0; }
+    h1 { margin: 0; font-size: 22pt; }
+    h2 { margin: 14px 0 6px; color: #4f3bc1; font-size: 12pt; break-after: avoid; }
+    p { margin: 4px 0 9px; }
+    .subtitle { color: #60647a; margin-bottom: 12px; }
+    .summary { margin: 0 0 10px; padding: 9px 11px; border-left: 4px solid #6b55db; background: #f3f0ff; }
+    table { width: 100%; border-collapse: collapse; margin: 0 0 10px; }
+    th { padding: 7px 8px; background: #6b55db; color: #fff; text-align: left; }
+    td { padding: 5px 7px; border: 1px solid #dcd9e5; vertical-align: top; }
+    tbody tr:nth-child(even) { background: #f7f6fa; }
+    td:first-child { width: 19%; font-weight: 700; }
+    tr { break-inside: avoid; }
+    .note { margin: 8px 0; padding: 8px 10px; background: #f3f0ff; border-radius: 6px; }
+    .warning { background: #fff2d6; color: #70551b; }
+    ul { margin: 5px 0 8px 18px; padding: 0; }
+    li { margin: 3px 0; }
+    footer { margin-top: 12px; color: #73768a; font-size: 8pt; }
+    @page { size: A4; margin: 12mm; }
+    @media print { body { padding: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Bridge Opening Rules</h1>
+  <p class="subtitle">Opening Bid Coach · Rules as implemented · Updated December 2026</p>
+  <p class="summary"><strong>Scope:</strong> The coach evaluates one 13-card opening hand and selects one call. The same opening-selection logic supplies North's displayed opening in Reply Bid Coach. 3NT is not offered as an opening call.</p>
+
+  <h2>Opening calls in bridge order</h2>
+  <table>
+    <thead><tr><th>Opening</th><th>Implemented rule</th></tr></thead>
+    <tbody>
+      <tr><td>1♣ / 1♦</td><td>12+ total points, no five-card major, and no higher-priority opening applies. With 16+ points and 3+ clubs, open 1♣. Otherwise open the longer minor. If the minors tie, open 1♣ with exactly three clubs; with a different tied length, open 1♦.</td></tr>
+      <tr><td>1♥ / 1♠</td><td>12+ total points, at least five cards in a major, and no higher-priority opening applies. Open the longer major. With equal major lengths, open 1♥ at 16+ points and 1♠ below 16 points.</td></tr>
+      <tr><td>1NT</td><td>15-17 HCP and a balanced hand.</td></tr>
+      <tr><td>2♣</td><td>22+ HCP, or an unbalanced hand with a 6+ card suit, at most 4 losers, and at least 4 quick tricks.</td></tr>
+      <tr><td>2♦ / 2♥ / 2♠</td><td>Weak openings: 6-10 HCP; exactly six cards in the bid suit; at least 4 HCP and strictly more than half of the opening hand's HCP in that suit; no unbid 4+ card major.</td></tr>
+      <tr><td>2NT</td><td>20-21 HCP and a balanced hand.</td></tr>
+      <tr><td>3♣</td><td>Weak opening: 6-10 HCP; six or seven clubs; at least 4 club HCP and strictly more than half of the opening hand's HCP in clubs; no unbid 4+ card major.</td></tr>
+      <tr><td>3♦ / 3♥ / 3♠</td><td>Weak openings: 5-9 HCP; exactly seven cards in the bid suit; at least 4 HCP in that suit; and strictly more than half of the opening hand's HCP in that suit.</td></tr>
+      <tr><td>4♣ / 4♦ / 4♥ / 4♠</td><td>Weak openings: 5-9 HCP; at least eight cards in the bid suit; at least 4 HCP in that suit; and strictly more than half of the opening hand's HCP in that suit.</td></tr>
+      <tr><td>Pass</td><td>Used when none of the listed opening rules applies.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Point and shape definitions</h2>
+  <table>
+    <thead><tr><th>Term</th><th>Coach definition</th></tr></thead>
+    <tbody>
+      <tr><td>HCP</td><td>Ace=4, King=3, Queen=2, Jack=1. HCP in a suit counts those honor points in that suit only.</td></tr>
+      <tr><td>Total points</td><td>HCP plus one distribution point for each card beyond four in each suit. A rule that specifically names HCP uses HCP, not total points.</td></tr>
+      <tr><td>Balanced</td><td>Only 4-3-3-3, 4-4-3-2, or 5-3-3-2, regardless of which suits have those lengths.</td></tr>
+      <tr><td>Losers</td><td>For each suit, count a missing ace for a singleton, missing ace and king for a doubleton, or missing ace, king and queen for three or more cards. A void has no losers. Add the suit totals.</td></tr>
+      <tr><td>Quick tricks</td><td>Per suit count AK as 2, AQ as 1½, A as 1, KQ as 1, or a guarded K as ½. Use only one value per suit, then add suit totals.</td></tr>
+      <tr><td>HCP majority</td><td>“Most of the points” means strictly more than half of the total HCP in the 13-card hand being evaluated must be in the bid suit. Distribution points do not count; HCP from the other hands are not used.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Opening Bid Coach P-chart (selection order and overlap)</h2>
+  <p>Select the first qualifying opening, from top to bottom.</p>
+  <table>
+    <thead><tr><th>Order</th><th>Opening and qualification</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>2NT:</strong> Balanced, 20-21 HCP.</td></tr>
+      <tr><td>2</td><td><strong>2♣:</strong> 22+ HCP, or a qualifying strong unbalanced hand.</td></tr>
+      <tr><td>3</td><td><strong>1NT:</strong> Balanced, 15-17 HCP.</td></tr>
+      <tr><td>4</td><td><strong>1♥ / 1♠:</strong> 12+ total points and a five-card major.</td></tr>
+      <tr><td>5</td><td><strong>1♣ / 1♦:</strong> 12+ total points and no five-card major.</td></tr>
+      <tr><td>6</td><td><strong>Weak major:</strong> Qualifying 2♥ / 2♠ (6-10 HCP; no unbid 4+ card major), 3♥ / 3♠ or 4♥ / 4♠ (5-9 HCP).</td></tr>
+      <tr><td>7</td><td><strong>Weak minor:</strong> Qualifying 2♦ or 3♣ (6-10 HCP; no unbid 4+ card major), 3♦ or 4♣ / 4♦ (5-9 HCP).</td></tr>
+      <tr><td>8</td><td><strong>Pass:</strong> No opening qualifies.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">For one-level majors, choose the longer; with equal lengths choose hearts at 16+ total points, otherwise spades. For one-level minors, choose clubs with 16+ total points and 3+ clubs; otherwise choose the longer minor, or clubs with exactly 3-3 and diamonds for other ties. The first two rows are checked in that order, but cannot both qualify.</p>
+  <p class="note">For example, a hand qualifying for both 1♠ and a weak 3♠ opens 1♠. Weak 2♦ / 2♥ / 2♠ and 3♣ require 6-10 HCP; other weak openings require 5-9 HCP. All use the bid suit's length and HCP requirements shown above. The four-card side-major restriction applies only to weak 2♦ / 2♥ / 2♠ and 3♣, not to the other weak openings.</p>
+  <p class="note warning"><strong>Implementation note:</strong> The loser count assumes a trump fit and is an approximation, not a guarantee of playing tricks. The coach uses the explicit tie-breaks above so every hand receives a deterministic answer.</p>
+  <footer>Bridge Opening Bid Coach · Rules documentation generated from current program logic · December 2026</footer>
+</body>
+</html>
