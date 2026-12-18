@@ -507,18 +507,18 @@
       <ul class="rules-list">
         <li><strong>Points.</strong> “Points” means HCP plus one distribution point for each card beyond four in each suit. HCP are A=4, K=3, Q=2, J=1; “HCP in suit” counts honors in that suit only.</li>
         <li><strong>Balanced.</strong> The shape must be exactly 4-3-3-3, 4-4-3-2, or 5-3-3-2 in any suit order.</li>
-        <li><strong>1♣/1♦.</strong> 12+ points, no five-card major, and no higher-priority opening. Bid the longer minor. With equal lengths, bid 1♣ at 17+ points or with three cards in each minor; otherwise bid 1♦.</li>
-        <li><strong>1♥/1♠.</strong> 12+ points, at least five cards in a major, and no higher-priority opening. Bid the longer major; with equal lengths, bid 1♥ at 17+ points, otherwise 1♠.</li>
+        <li><strong>1♣/1♦.</strong> 12+ HCP, no five-card major, and no higher-priority opening. Bid the longer minor. With equal lengths, bid 1♣ at 17+ total points or with three cards in each minor; otherwise bid 1♦.</li>
+        <li><strong>1♥/1♠.</strong> 12+ HCP, at least five cards in a major, and no higher-priority opening. Bid the longer major; with equal lengths, bid 1♥ at 17+ total points, otherwise 1♠.</li>
         <li><strong>1NT.</strong> 15–17 HCP and balanced.</li>
         <li><strong>2♣.</strong> 22+ HCP; or an unbalanced hand with a 6+ card suit, at most 4 losers, and at least 4 quick tricks. Forcing.</li>
         <li><strong>2♦/2♥/2♠.</strong> Weak openings: 6–10 HCP, exactly six cards in the bid suit, at least 4 HCP in that suit, more than half of the opening hand's HCP in that suit, and no unbid 4+ card major.</li>
         <li><strong>2NT.</strong> 20–21 HCP and balanced.</li>
         <li><strong>3♣.</strong> Weak opening: 6–10 HCP, six or seven clubs, at least 4 club HCP, more than half of the opening hand's HCP in clubs, and no unbid 4+ card major.</li>
-        <li><strong>3♦/3♥/3♠.</strong> Weak openings: 5–9 HCP, exactly seven cards in the bid suit, at least 4 HCP there, and more than half of the opening hand's HCP in that suit.</li>
-        <li><strong>4♣/4♦/4♥/4♠.</strong> Weak openings: 5–9 HCP, at least eight cards in the bid suit, at least 4 HCP there, and more than half of the opening hand's HCP in that suit.</li>
+        <li><strong>3♦/3♥/3♠.</strong> Weak openings: 5–10 HCP, exactly seven cards in the bid suit, at least 4 HCP there, more than half of the opening hand's HCP in that suit, and fewer than four cards in each unbid major.</li>
+        <li><strong>4♣/4♦/4♥/4♠.</strong> Weak openings: 5–10 HCP, at least eight cards in the bid suit, at least 4 HCP there, more than half of the opening hand's HCP in that suit, and fewer than four cards in each unbid major.</li>
         <li><strong>Pass.</strong> Pass when none of the opening rules applies. 3NT is not an opening bid in this chart.</li>
       </ul>
-      <div class="rule-note"><strong>When rules overlap:</strong> Priority tiers are strong openings, notrump openings, natural one-level suit openings, weak/preemptive openings, then Pass. Natural one-level openings take priority over weak higher-level openings; among weak openings, qualifying majors take priority over weak minors. Weak 2♦/2♥/2♠ and 3♣ require 6–10 HCP; the other weak openings require 5–9 HCP. These ranges use HCP, not total points. A majority means strictly more than half the HCP in the 13-card hand being evaluated; distribution points do not count. <strong>2♣ losers:</strong> Count each missing A, K or Q among the first three cards of a suit, up to its length: a void has 0 losers, a singleton missing the ace 1, and a doubleton missing the ace and/or king up to 2. <strong>Quick tricks:</strong> Per suit count AK as 2, AQ as 1½, A as 1, KQ as 1, or a guarded K as ½; add suit totals. The loser count assumes a fit and is an approximation, not a guarantee of playing tricks. The chart does not specify a call when a long suit misses its suit-HCP requirement, so Pass is the fallback whenever no listed opening rule applies.</div>
+      <div class="rule-note"><strong>When rules overlap:</strong> Priority tiers are strong openings, notrump openings, natural one-level suit openings, weak/preemptive openings, then Pass. Natural one-level openings take priority over weak higher-level openings; among weak openings, qualifying majors take priority over weak minors. Weak 2♦/2♥/2♠ and 3♣ require 6–10 HCP; 3♦/3♥/3♠ and all 4-level suit openings require 5–10 HCP. These ranges use HCP, not total points. 3♦/3♥/3♠ and all 4-level suit openings also require fewer than four cards in each unbid major. A majority means strictly more than half the HCP in the 13-card hand being evaluated; distribution points do not count. <strong>2♣ losers:</strong> Count each missing A, K or Q among the first three cards of a suit, up to its length: a void has 0 losers, a singleton missing the ace 1, and a doubleton missing the ace and/or king up to 2. <strong>Quick tricks:</strong> Per suit count AK as 2, AQ as 1½, A as 1, KQ as 1, or a guarded K as ½; add suit totals. The loser count assumes a fit and is an approximation, not a guarantee of playing tricks. The chart does not specify a call when a long suit misses its suit-HCP requirement, so Pass is the fallback whenever no listed opening rule applies.</div>
     </section>
   </div>
 
@@ -618,7 +618,7 @@
         const { lengths: l, suitHcp, hcp, points, balanced, losers, quickTricks } = stats;
         const fiveCardMajor = l.H >= 5 || l.S >= 5;
         const oneNotrump = balanced && hcp >= 15 && hcp <= 17;
-        const weakReason = (suit, length, range = "5–9", restrictMajors = false) =>
+        const weakReason = (suit, length, range = "5–10", restrictMajors = false) =>
           `${range} HCP, ${length} ${SUITS.find(item => item.code === suit).name}, at least 4 HCP and more than half of the hand's HCP in that suit.${restrictMajors ? " Fewer than 4 cards in each unbid major." : ""}`;
         const noFourCardSideMajor = suit => (suit === "H" || l.H < 4) && (suit === "S" || l.S < 4);
 
@@ -631,16 +631,16 @@
         if (oneNotrump) {
           return { bid: "1NT", reason: "15–17 HCP and a balanced hand." };
         }
-        if (points >= 12 && fiveCardMajor) {
+        if (hcp >= 12 && fiveCardMajor) {
           const major = l.H > l.S ? "H" : l.S > l.H ? "S" : points >= 17 ? "H" : "S";
           return {
             bid: `1${major}`,
             reason: l.H === l.S
-              ? `12+ total points and 5+ cards in a major; equal-length majors select ${bidText(`1${major}`)} ${points >= 17 ? "at 17+ points" : "below 17 points"}.`
-              : `12+ total points and 5+ cards in a major; ${SUITS.find(suit => suit.code === major).name} are the longer major.`
+              ? `12+ HCP and 5+ cards in a major; equal-length majors select ${bidText(`1${major}`)} ${points >= 17 ? "at 17+ total points" : "below 17 total points"}.`
+              : `12+ HCP and 5+ cards in a major; ${SUITS.find(suit => suit.code === major).name} are the longer major.`
           };
         }
-        if (points >= 12 && !fiveCardMajor) {
+        if (hcp >= 12 && !fiveCardMajor) {
           let minor;
           let lengthNote;
           if (l.C !== l.D) {
@@ -654,17 +654,17 @@
                 ? "Equal-length minors with three cards each select 1♣."
                 : "Equal-length minors longer than three cards and fewer than 17 points select 1♦.";
           }
-          return { bid: `1${minor}`, reason: `12+ total points, no 5-card major, and no higher-priority opening. ${lengthNote}` };
+          return { bid: `1${minor}`, reason: `12+ HCP, no 5-card major, and no higher-priority opening. ${lengthNote}` };
         }
-        if (hcp >= 5 && hcp <= 9) {
+        if (hcp >= 5 && hcp <= 10) {
           for (const suit of ["H", "S"]) {
-            if (l[suit] >= 8 && suitHcp[suit] >= 4 && suitHcp[suit] > hcp / 2) {
-              return { bid: `4${suit}`, reason: weakReason(suit, "8+") };
+            if (l[suit] >= 8 && noFourCardSideMajor(suit) && suitHcp[suit] >= 4 && suitHcp[suit] > hcp / 2) {
+              return { bid: `4${suit}`, reason: weakReason(suit, "8+", "5–10", true) };
             }
           }
           for (const suit of ["H", "S"]) {
-            if (l[suit] === 7 && suitHcp[suit] >= 4 && suitHcp[suit] > hcp / 2) {
-              return { bid: `3${suit}`, reason: weakReason(suit, "exactly 7") };
+            if (l[suit] === 7 && noFourCardSideMajor(suit) && suitHcp[suit] >= 4 && suitHcp[suit] > hcp / 2) {
+              return { bid: `3${suit}`, reason: weakReason(suit, "exactly 7", "5–10", true) };
             }
           }
         }
@@ -677,14 +677,14 @@
         }
         if (hcp >= 5 && hcp <= 10) {
           for (const suit of ["C", "D"]) {
-            if (hcp <= 9 && l[suit] >= 8 && suitHcp[suit] >= 4 && suitHcp[suit] > hcp / 2) {
-              return { bid: `4${suit}`, reason: weakReason(suit, "8+") };
+            if (l[suit] >= 8 && noFourCardSideMajor(suit) && suitHcp[suit] >= 4 && suitHcp[suit] > hcp / 2) {
+              return { bid: `4${suit}`, reason: weakReason(suit, "8+", "5–10", true) };
             }
           }
           for (const suit of ["C", "D"]) {
-            const requiredLength = suit === "C" ? hcp >= 6 && (l[suit] === 6 || l[suit] === 7) : hcp <= 9 && l[suit] === 7;
+            const requiredLength = suit === "C" ? hcp >= 6 && (l[suit] === 6 || l[suit] === 7) : hcp <= 10 && l[suit] === 7 && noFourCardSideMajor(suit);
             if (requiredLength && (suit !== "C" || noFourCardSideMajor(suit)) && suitHcp[suit] >= 4 && suitHcp[suit] > hcp / 2) {
-              return { bid: `3${suit}`, reason: weakReason(suit, suit === "C" ? "6 or 7" : "exactly 7", suit === "C" ? "6–10" : "5–9", suit === "C") };
+              return { bid: `3${suit}`, reason: weakReason(suit, suit === "C" ? "6 or 7" : "exactly 7", suit === "C" ? "6–10" : "5–10", suit === "C" || suit === "D") };
             }
           }
           if (hcp >= 6 && l.D === 6 && noFourCardSideMajor("D") && suitHcp.D >= 4 && suitHcp.D > hcp / 2) {
