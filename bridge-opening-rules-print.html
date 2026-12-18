@@ -36,8 +36,8 @@
   <table>
     <thead><tr><th>Opening</th><th>Implemented rule</th></tr></thead>
     <tbody>
-      <tr><td>1♣ / 1♦</td><td>12+ total points, no five-card major, and no higher-priority opening applies. With 16+ points and 3+ clubs, open 1♣. Otherwise open the longer minor. If the minors tie, open 1♣ with exactly three clubs; with a different tied length, open 1♦.</td></tr>
-      <tr><td>1♥ / 1♠</td><td>12+ total points, at least five cards in a major, and no higher-priority opening applies. Open the longer major. With equal major lengths, open 1♥ at 16+ points and 1♠ below 16 points.</td></tr>
+      <tr><td>1♣ / 1♦</td><td>12+ total points, no five-card major, and no higher-priority opening applies. Open the longer minor. With equal minor lengths, open 1♣ at 17+ total points or with three cards in each minor; otherwise open 1♦.</td></tr>
+      <tr><td>1♥ / 1♠</td><td>12+ total points, at least five cards in a major, and no higher-priority opening applies. Open the longer major. With equal major lengths, open 1♥ at 17+ points and 1♠ below 17 points.</td></tr>
       <tr><td>1NT</td><td>15-17 HCP and a balanced hand.</td></tr>
       <tr><td>2♣</td><td>22+ HCP, or an unbalanced hand with a 6+ card suit, at most 4 losers, and at least 4 quick tricks.</td></tr>
       <tr><td>2♦ / 2♥ / 2♠</td><td>Weak openings: 6-10 HCP; exactly six cards in the bid suit; at least 4 HCP and strictly more than half of the opening hand's HCP in that suit; no unbid 4+ card major.</td></tr>
@@ -71,13 +71,13 @@
       <tr><td>2</td><td><strong>2♣:</strong> 22+ HCP, or a qualifying strong unbalanced hand.</td></tr>
       <tr><td>3</td><td><strong>1NT:</strong> Balanced, 15-17 HCP.</td></tr>
       <tr><td>4</td><td><strong>1♥ / 1♠:</strong> 12+ total points and a five-card major.</td></tr>
-      <tr><td>5</td><td><strong>1♣ / 1♦:</strong> 12+ total points and no five-card major.</td></tr>
+      <tr><td>5</td><td><strong>1♣ / 1♦:</strong> 12+ total points and no five-card major; choose the longer minor, or use the tie-break below.</td></tr>
       <tr><td>6</td><td><strong>Weak major:</strong> Qualifying 2♥ / 2♠ (6-10 HCP; no unbid 4+ card major), 3♥ / 3♠ or 4♥ / 4♠ (5-9 HCP).</td></tr>
       <tr><td>7</td><td><strong>Weak minor:</strong> Qualifying 2♦ or 3♣ (6-10 HCP; no unbid 4+ card major), 3♦ or 4♣ / 4♦ (5-9 HCP).</td></tr>
       <tr><td>8</td><td><strong>Pass:</strong> No opening qualifies.</td></tr>
     </tbody>
   </table>
-  <p class="note">For one-level majors, choose the longer; with equal lengths choose hearts at 16+ total points, otherwise spades. For one-level minors, choose clubs with 16+ total points and 3+ clubs; otherwise choose the longer minor, or clubs with exactly 3-3 and diamonds for other ties. The first two rows are checked in that order, but cannot both qualify.</p>
+  <p class="note">For one-level majors, choose the longer; with equal lengths choose hearts at 17+ total points, otherwise spades. For one-level minors, choose the longer minor; with equal lengths choose clubs at 17+ total points or with exactly 3-3, otherwise diamonds. The first two rows are checked in that order, but cannot both qualify.</p>
   <p class="note">For example, a hand qualifying for both 1♠ and a weak 3♠ opens 1♠. Weak 2♦ / 2♥ / 2♠ and 3♣ require 6-10 HCP; other weak openings require 5-9 HCP. All use the bid suit's length and HCP requirements shown above. The four-card side-major restriction applies only to weak 2♦ / 2♥ / 2♠ and 3♣, not to the other weak openings.</p>
   <p class="note warning"><strong>Implementation note:</strong> The loser count assumes a trump fit and is an approximation, not a guarantee of playing tricks. The coach uses the explicit tie-breaks above so every hand receives a deterministic answer.</p>
   <footer>Bridge Opening Bid Coach · Rules documentation generated from current program logic · December 2026</footer>

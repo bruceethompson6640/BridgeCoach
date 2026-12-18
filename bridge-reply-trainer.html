@@ -246,12 +246,11 @@
       if(p>=12&&(l.H>=5||l.S>=5)){
         if(l.H>l.S)return"1H";
         if(l.S>l.H)return"1S";
-        return p>=16?"1H":"1S";
+        return p>=17?"1H":"1S";
       }
       if(p>=12&&l.H<5&&l.S<5){
-        if(p>=16&&l.C>=3)return"1C";
         if(l.C!==l.D)return l.C>l.D?"1C":"1D";
-        if(l.C===3)return"1C";
+        if(p>=17||l.C===3)return"1C";
         return"1D";
       }
       const majorityHcpIn=suit=>s.suitHcp[suit]>=4&&s.suitHcp[suit]>h/2;
