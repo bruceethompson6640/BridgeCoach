@@ -41,8 +41,8 @@
     .feedback{min-height:96px}.feedback-title{font-size:16px}.feedback-mark{font-size:20px}.feedback-copy{font-size:15px}
     @media(max-width:700px){.feedback{height:84px;min-height:84px;overflow:auto}.feedback-title{font-size:14px}.feedback-mark{font-size:17px}.feedback-copy{font-size:13px}}
     @media(max-width:700px) and (max-height:740px){.feedback{height:60px;min-height:60px}}
-    .feedback{flex:1 1 0;height:auto;min-height:0;margin-top:6px;overflow:auto}.feedback-copy{font-size:18px}
-    @media(max-width:700px){.feedback-copy{font-size:16.2px}}
+    .feedback{flex:1 1 0;height:auto;min-height:0;margin-top:6px;overflow:auto}.feedback-copy{font-size:17.1px}
+    @media(max-width:700px){.feedback-copy{font-size:15.39px}}
   </style>
 </head>
 <body>
@@ -115,9 +115,9 @@
       <tr><td>3♣</td><td>3-7 HCP, 6+ clubs, and a majority of the hand's HCP in clubs.</td></tr>
       <tr><td>3♦</td><td>3-7 HCP, 7+ diamonds, and a majority of the hand's HCP in diamonds.</td></tr>
       <tr><td>3♥</td><td>10-12 support points, 6+ HCP, and 4+ hearts.</td></tr>
-      <tr><td>3♠</td><td>Splinter: 13-16 support points, 4+ hearts, a singleton or void in spades, and no other singletons or voids.</td></tr>
+      <tr><td>3♠</td><td>Splinter: 11-15 support points, 4+ hearts, a singleton or void in spades, and no other singletons or voids.</td></tr>
       <tr><td>3NT</td><td>Reserved for Partnership Convention</td></tr>
-      <tr><td>4♣ / 4♦</td><td>Splinter: 13-16 support points, 4+ hearts, a singleton or void in the bid suit, and no other singletons or voids.</td></tr>
+      <tr><td>4♣ / 4♦</td><td>Splinter: 11-15 support points, 4+ hearts, a singleton or void in the bid suit, and no other singletons or voids.</td></tr>
       <tr><td>4♥</td><td>Weak freak: 6-8 HCP, 5+ hearts, and either 7+ hearts, at most 1 spade, or a diamond or club void.</td></tr>
     </tbody></table>
     <h3 class="rule-heading">After 1♠</h3>
@@ -133,7 +133,7 @@
       <tr><td>3♥</td><td>Weak: 8-10 HCP, 7+ hearts, and strictly more than half of the hand's HCP in hearts.</td></tr>
       <tr><td>3♠</td><td>10-12 support points, 6+ HCP, and 4+ spades.</td></tr>
       <tr><td>3NT</td><td>Reserved for Partnership Convention</td></tr>
-      <tr><td>4♣ / 4♦ / 4♥</td><td>Splinter: 13-16 support points, 4+ spades, a singleton or void in the bid suit, and no other singletons or voids.</td></tr>
+      <tr><td>4♣ / 4♦ / 4♥</td><td>Splinter: 11-15 support points, 4+ spades, a singleton or void in the bid suit, and no other singletons or voids.</td></tr>
       <tr><td>4♠</td><td>Weak freak: 5+ spades, singleton or void, and 6-7 HCP maximum.</td></tr>
     </tbody></table>
     <h3 class="rule-heading">After 1NT</h3>
@@ -307,9 +307,9 @@
       if(o==="1H"){
         const support=supportPoints(s,"H");
         if(h>=6&&h<=8&&l.H>=5&&(l.H>=7||l.S<=1||l.D===0||l.C===0))return{bid:"4H",reason:"4♥ weak freak: 6-8 HCP, 5+ hearts, and either 7+ hearts, at most 1 spade, or a diamond or club void."};
-        if(support>=13&&support<=16&&l.H>=4&&l.C<=1&&noOtherSingletonOrVoid("C","H"))return{bid:"4C",reason:`Splinter: ${support} support points, 4+ hearts, a club singleton or void, and no other singleton or void.`};
-        if(support>=13&&support<=16&&l.H>=4&&l.D<=1&&noOtherSingletonOrVoid("D","H"))return{bid:"4D",reason:`Splinter: ${support} support points, 4+ hearts, a diamond singleton or void, and no other singleton or void.`};
-        if(support>=13&&support<=16&&l.H>=4&&l.S<=1&&noOtherSingletonOrVoid("S","H"))return{bid:"3S",reason:`Splinter bid: ${support} support points, 4+ hearts, a singleton or void in spades, and no other singletons or voids.`};
+        if(support>=11&&support<=15&&l.H>=4&&l.C<=1&&noOtherSingletonOrVoid("C","H"))return{bid:"4C",reason:`Splinter: ${support} support points, 4+ hearts, a club singleton or void, and no other singleton or void.`};
+        if(support>=11&&support<=15&&l.H>=4&&l.D<=1&&noOtherSingletonOrVoid("D","H"))return{bid:"4D",reason:`Splinter: ${support} support points, 4+ hearts, a diamond singleton or void, and no other singleton or void.`};
+        if(support>=11&&support<=15&&l.H>=4&&l.S<=1&&noOtherSingletonOrVoid("S","H"))return{bid:"3S",reason:`Splinter bid: ${support} support points, 4+ hearts, a singleton or void in spades, and no other singletons or voids.`};
         if(h>=6&&support>=10&&support<=12&&l.H>=4)return{bid:"3H",reason:`${support} support points, 6+ HCP, and 4+ heart support.`};
         if(support>=13&&l.H>=4)return{bid:"2NT",reason:`Jacoby 2NT: ${support} support points and 4+ heart support.`};
         if(h>=6&&h<=10&&l.H>=3)return{bid:"2H",reason:"6-10 HCP and 3+ hearts support."};
@@ -321,9 +321,9 @@
       if(o==="1S"){
         if(h>=6&&h<=7&&l.S>=5&&(l.C<=1||l.D<=1||l.H<=1))return{bid:"4S",reason:"4♠ weak freak: 6-7 HCP, 5+ spades, and a singleton or void."};
         const support=supportPoints(s,"S");
-        if(support>=13&&support<=16&&l.S>=4&&l.C<=1&&noOtherSingletonOrVoid("C","S"))return{bid:"4C",reason:`Splinter: ${support} support points, 4+ spades, a club singleton or void, and no other singleton or void.`};
-        if(support>=13&&support<=16&&l.S>=4&&l.D<=1&&noOtherSingletonOrVoid("D","S"))return{bid:"4D",reason:`Splinter: ${support} support points, 4+ spades, a diamond singleton or void, and no other singleton or void.`};
-        if(support>=13&&support<=16&&l.S>=4&&l.H<=1&&noOtherSingletonOrVoid("H","S"))return{bid:"4H",reason:`Splinter: ${support} support points, 4+ spades, a heart singleton or void, and no other singleton or void.`};
+        if(support>=11&&support<=15&&l.S>=4&&l.C<=1&&noOtherSingletonOrVoid("C","S"))return{bid:"4C",reason:`Splinter: ${support} support points, 4+ spades, a club singleton or void, and no other singleton or void.`};
+        if(support>=11&&support<=15&&l.S>=4&&l.D<=1&&noOtherSingletonOrVoid("D","S"))return{bid:"4D",reason:`Splinter: ${support} support points, 4+ spades, a diamond singleton or void, and no other singleton or void.`};
+        if(support>=11&&support<=15&&l.S>=4&&l.H<=1&&noOtherSingletonOrVoid("H","S"))return{bid:"4H",reason:`Splinter: ${support} support points, 4+ spades, a heart singleton or void, and no other singleton or void.`};
         if(h>=6&&support>=10&&support<=12&&l.S>=4)return{bid:"3S",reason:`${support} support points, 6+ HCP, and 4+ spade support.`};
         if(support>=13&&l.S>=4)return{bid:"2NT",reason:`Jacoby 2NT: ${support} support points and 4+ spade support.`};
         if(h>=6&&h<=9&&l.S>=3)return{bid:"2S",reason:"6-9 HCP and 3+ spade support."};
