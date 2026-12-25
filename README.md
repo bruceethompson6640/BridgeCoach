@@ -1,6 +1,6 @@
 # Bridge Practice
 
-A mobile-friendly bridge bidding practice project with four practice choices:
+A mobile-friendly bridge bidding practice project with seven practice choices:
 
 - **Opening Bid Coach** — choose the opening call for a dealt 13-card hand.
 - **Reply Bid Coach** — choose South's response to North's displayed opening.
@@ -8,10 +8,17 @@ A mobile-friendly bridge bidding practice project with four practice choices:
   to weak 2♦, 2♥, or 2♠ openings.
 - **Weak Three Reply Coach** — practice the same reply rules with North restricted
   to weak 3♣, 3♦, 3♥, or 3♠ openings.
+- **1NT Reply Coach** — practice replies to North's 1NT openings.
+- **2NT Reply Coach** — practice replies to North's 2NT openings.
+- **Strong 2♣ Reply Coach** — practice replies to North's strong 2♣ openings.
 
 The Reply Coach includes responses to three-level suit openings, including
-5♣ and 5♦ support raises. Both weak-opening modes use the same reply rules,
-but deal only the respective two- or three-level suit openings.
+5♣ and 5♦ support raises. The specialized reply modes use the same reply rules,
+but deal only their respective North openings and show only the applicable
+in-app reply rules. The general Reply Bid Coach shows all reply rules.
+When adding a reply practice mode, configure its opening bids in `practiceModes`
+and scope rule sections and notes with `data-rule-openings` so the rules panel
+remains filtered automatically.
 In every coach, South's card values resize to fit each suit on the screen,
 and bid labels are enlarged for readability.
 After a 2NT opening, 3♣ Stayman requires 5+ HCP and a four-card major;
@@ -27,7 +34,10 @@ points.
 Open [index.html](./index.html) in a browser to choose a coach. The
 [Weak Two Reply Coach](./bridge-reply-trainer.html?practice=weak-two) and
 [Weak Three Reply Coach](./bridge-reply-trainer.html?practice=weak-three)
-can also be opened directly. To run all choices from one self-contained file, open
+can also be opened directly, as can the [1NT](./bridge-reply-trainer.html?practice=one-nt),
+[2NT](./bridge-reply-trainer.html?practice=two-nt), and
+[strong 2♣](./bridge-reply-trainer.html?practice=strong-two-clubs) reply coaches.
+To run all choices from one self-contained file, open
 [BBPS.html](./BBPS.html).
 
 Run the layout checks with `npm run test:opening-card-layout` and
