@@ -17,6 +17,14 @@ async function main() {
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(pathToFileURL(standalone).href);
 
+    const strongTwo = page.locator("#open-strong-two-clubs");
+    assert.equal(await strongTwo.locator(".card-icon").textContent(), "♣");
+    assert.equal(await strongTwo.locator("h2").textContent(), "Strong 2♣ Reply Coach");
+    assert.equal(await strongTwo.locator("p").textContent(), "Practice South's replies to North's strong 2♣ openings.");
+    assert.equal(await strongTwo.locator(".open").textContent(), "Open strong 2♣ trainer →");
+    assert.equal(await page.locator("#open-one-nt .open").textContent(), "Open 1NT trainer →");
+    assert.equal(await page.locator("#open-two-nt .open").textContent(), "Open 2NT trainer →");
+
     for (const [button, title] of [
       ["#open-opening", "Opening Bid Coach"],
       ["#open-reply", "Reply Bid Coach"],
