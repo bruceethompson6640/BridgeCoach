@@ -48,18 +48,20 @@ async function main() {
     { name: "3D at five diamonds", suits: { S: "9 8 7", H: "9 8 7", D: "A K Q 9 8", C: "9 8" }, expected: "3D" },
     { name: "equal minor lengths choose 3C", suits: { S: "9 8", H: "9", D: "A K Q 9 8", C: "A K Q 9 8" }, expected: "3C" },
     { name: "3H precedes 2S", suits: { S: "A K Q 9 8", H: "A K Q 9 8 7", D: "9 8" }, expected: "3H" },
-    { name: "fallback 2D", suits: { S: "A K", H: "9 8", D: "9", C: "9 8 7 6 5 4 3 2" }, expected: "2D" }
+    { name: "waiting bid 2D", suits: { S: "A K", H: "9 8", D: "9", C: "9 8 7 6 5 4 3 2" }, expected: "2D" }
   ];
 
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage();
     await page.setContent(instrumented);
+    assert.match(await page.locator('section[data-rule-openings="2C"] tr').first().textContent(), /Waiting bid when no other reply to 2♣ qualifies/);
     for (const testCase of cases) {
       const cards = makeHand(testCase.suits);
       assert.equal(cards.length, 13, testCase.name);
       const answer = await page.evaluate(({ cards }) => window.testReply.choose(window.testReply.stats(cards), "2C"), { cards });
       assert.equal(answer.bid, testCase.expected, testCase.name);
+      if (testCase.expected === "2D") assert.match(answer.reason, /waiting bid after 2♣/);
     }
     console.log(`PASS: ${cases.length} 2C response cases`);
   } finally {

@@ -12,6 +12,10 @@ A mobile-friendly bridge bidding practice project with seven practice choices:
 - **2NT Reply Coach** — practice replies to North's 2NT openings.
 - **Strong 2♣ Reply Coach** — practice replies to North's strong 2♣ openings.
 
+The Strong 2♣ Reply Coach weights its deals so each positive reply (2♥, 2♠,
+2NT, 3♣, 3♦, 3♥, and 3♠) has a 10% chance, and the 2♦ waiting bid has a
+30% chance. These practice deals are not uniformly random.
+
 The Reply Coach includes responses to three-level suit openings, including
 5♣ and 5♦ support raises. The specialized reply modes use the same reply rules,
 but deal only their respective North openings and show only the applicable

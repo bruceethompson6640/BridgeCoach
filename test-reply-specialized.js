@@ -15,7 +15,12 @@ async function main() {
           selectedOpening: chooseNorthOpening(stats(northHand)),
           answer: choose(stats(hand), opening) };
       },
-      deal() { newDeal(); return this.current(); }
+      deal() { newDeal(); return this.current(); },
+      dealWithSelection(value) {
+        const random = Math.random;
+        Math.random = () => { Math.random = random; return value; };
+        try { return this.deal(); } finally { Math.random = random; }
+      }
     };
     ${marker}`);
   const modes = [
@@ -37,8 +42,17 @@ async function main() {
       assert.deepEqual(await page.locator("#rules-modal .rule-heading:visible").allTextContents(), [mode.heading]);
       assert.match(await page.locator("#rules-modal").innerText(), new RegExp(mode.note));
       assert.match(await page.locator("#rules-modal").innerText(), /Point counting/);
+      assert.equal(await page.locator("#strong-two-deal-note").isVisible(), mode.opening === "2C");
       await page.locator("#rules-close").click();
       const deals = await page.evaluate(() => Array.from({ length: 10 }, () => window.testSpecialized.deal()));
+      if (mode.opening === "2C") {
+        const expected = ["2H", "2S", "2NT", "3C", "3D", "3H", "3S", "2D", "2D", "2D"];
+        for (let i = 0; i < expected.length; i++) {
+          const deal = await page.evaluate(value => window.testSpecialized.dealWithSelection(value), (i + 0.5) / 10);
+          assert.equal(deal.answer.bid, expected[i]);
+          deals.push(deal);
+        }
+      }
       for (const deal of deals) {
         assert.equal(deal.opening, mode.opening);
         assert.equal(deal.selectedOpening, mode.opening);
@@ -65,6 +79,7 @@ async function main() {
     await page.goto(pathToFileURL(path.join(__dirname, "bridge-reply-trainer.html")).href);
     await page.locator("#rules-open").click();
     assert.equal(await page.locator("#rules-modal .rule-heading:visible").count(), 10);
+    assert.equal(await page.locator("#strong-two-deal-note").isVisible(), false);
     for (const [opening, expected, excluded] of [
       ["2S", "3♦ / 3♥ / 3♠", "2♠ after 2♦ or 2♥"],
       ["3S", "3NT after 3♥ / 3♠", "3NT after 3♣ / 3♦"]

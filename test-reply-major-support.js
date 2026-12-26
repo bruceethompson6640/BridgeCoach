@@ -84,6 +84,11 @@ async function main() {
       assert.equal(result.support, test.support, test.name);
       assert.equal(result.answer.bid, test.bid, test.name);
     }
+    const weakSpades = makeHand({ S: "K 9 8 7 6 5 4", H: "9 8 7", D: "9 8", C: "9" });
+    for (const [opening, expected] of [["1H", "Pass"], ["1C", "3S"], ["1D", "3S"]]) {
+      const result = await page.evaluate(({ cards, opening }) => window.testReply.evaluate(cards, opening), { cards: weakSpades, opening });
+      assert.equal(result.answer.bid, expected, `weak spades after ${opening}`);
+    }
     const spadeSplinterSuitCases = [];
     for (const shortSuit of ["C", "D", "H"]) {
       const sideSuits = ["H", "D", "C"].filter(suit => suit !== shortSuit);
