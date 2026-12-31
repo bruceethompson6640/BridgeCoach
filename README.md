@@ -23,8 +23,8 @@ but deal only their respective North openings and show only the applicable
 in-app reply rules. The general Reply Bid Coach shows all reply rules.
 The Opening Lead Coach uses 81 curated, heuristic auctions with North as
 declarer. Its recommendations follow the in-app rules and are not statistically
-validated optimal leads. Train off reveals a recommendation without changing
-the score; Auction Hints shows additional tactical facts. Each auction cycle
+validated optimal leads. Turn Train off to reveal a recommendation;
+Auction Hints shows additional tactical facts. Each auction cycle
 includes selected hands exercising the auction-based lead rules. The specified
 Catalog H SU-S7 example is impossible under the five-card suit limit, so its
 exercise uses a no-overcall Catalog C auction. The trump-only SU-S10 fallback

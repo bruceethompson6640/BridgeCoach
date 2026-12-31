@@ -106,18 +106,34 @@ async function main() {
       if (test.family === "F") assert.equal(test.cards.some(c => c.suit === "C" && ["A","K","Q"].includes(c.rank)),false);
     }
     assert.equal(await page.locator(".card").count(),13);
+    assert.equal(await page.locator("#score, #accuracy, #reset-button, .score").count(),0);
+    assert.equal(await page.locator(".hand-actions > #deal-button + label #train").count(),1);
+    assert.equal(await page.locator(".controls #train").count(),0);
+    assert.equal(await page.locator("#train").isChecked(),true);
+    assert.equal(await page.locator(".hand-heading h2").evaluate(element => getComputedStyle(element).fontSize),"16.2px");
     await page.locator("#train").uncheck();
     assert.equal(await page.locator(".card:not(:disabled)").count(),0);
-    assert.equal(await page.locator("#score").textContent(),"0 / 0");
+    assert.equal(await page.locator("#feedback-title").textContent(),"Recommended opening lead");
     await page.locator("#deal-button").click();
-    assert.equal(await page.locator("#score").textContent(),"0 / 0");
+    assert.equal(await page.locator("#feedback-title").textContent(),"Recommended opening lead");
+    assert.equal(await page.locator(".card:not(:disabled)").count(),0);
     await page.locator("#train").check();
     assert.equal(await page.locator(".card:not(:disabled)").count(),0);
+    assert.equal(await page.locator("#feedback-title").textContent(),"Answer already shown");
     await page.locator("#deal-button").click();
-    await page.locator(".card").first().click();
-    assert.match(await page.locator("#score").textContent(),/^[01] \/ 1$/);
-    await page.locator("#reset-button").click();
-    assert.equal(await page.locator("#score").textContent(),"0 / 0");
+    assert.equal(await page.locator(".card:not(:disabled)").count(),13);
+    const correctCard = await page.evaluate(() => `${recommendation.rank} of ${suitNames[recommendation.suit]}`);
+    await page.getByRole("button",{name:correctCard,exact:true}).click();
+    assert.equal(await page.locator("#feedback-title").textContent(),"Correct");
+    assert.equal(await page.locator(".card:not(:disabled)").count(),0);
+    await page.locator("#deal-button").click();
+    const incorrectCard = await page.evaluate(() => {
+      const card = hand.find(card => card.suit !== recommendation.suit || card.rank !== recommendation.rank);
+      return `${card.rank} of ${suitNames[card.suit]}`;
+    });
+    await page.getByRole("button",{name:incorrectCard,exact:true}).click();
+    assert.equal(await page.locator("#feedback-title").textContent(),"Not the prescribed lead");
+    assert.equal(await page.locator(".card:not(:disabled)").count(),0);
     const cycle = await page.evaluate(() => {
       queue = [];
       const keys = [], targets = [];
@@ -139,6 +155,7 @@ async function main() {
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("#rules-modal").isVisible(),false);
     await page.setViewportSize({width:320,height:568});
+    assert.equal(await page.locator(".hand-heading h2").evaluate(element => getComputedStyle(element).fontSize),"16.2px");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     for (const button of await page.locator(".card").all()) assert.ok((await button.boundingBox()).width >= 40);
     assert.deepEqual(errors,[]);

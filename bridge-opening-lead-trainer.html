@@ -8,11 +8,11 @@
   <style>
     :root{color-scheme:light;--ink:#20233a;--muted:#666a80;--purple:#6b55db;--dark:#4f3bc1;--shadow:0 18px 55px rgba(58,45,114,.13)}
     *{box-sizing:border-box}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 10% 12%,#ffd6dfa6,transparent 34%),radial-gradient(ellipse at 92% 84%,#bcefd9ad,transparent 35%),#f5f2ff;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,a,input{font:inherit}
-    .app{max-width:980px;margin:auto;padding:16px 16px 32px}.topbar,.brand,.actions,.controls,.hand-heading,.score,.feedback-top{display:flex;align-items:center;gap:10px}.topbar,.hand-heading,.feedback-top{justify-content:space-between}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:var(--purple);color:white;font-size:23px}.brand-title{font-weight:850;font-size:17px}.brand-subtitle{font-size:12px;color:var(--muted)}.actions{flex-wrap:wrap;justify-content:end}
+    .app{max-width:980px;margin:auto;padding:16px 16px 32px}.topbar,.brand,.actions,.controls,.hand-heading,.feedback-top{display:flex;align-items:center;gap:10px}.topbar,.hand-heading,.feedback-top{justify-content:space-between}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:var(--purple);color:white;font-size:23px}.brand-title{font-weight:850;font-size:17px}.brand-subtitle{font-size:12px;color:var(--muted)}.actions{flex-wrap:wrap;justify-content:end}
     button,.button{border:1px solid #e1ddec;border-radius:11px;background:white;color:var(--ink);padding:9px 12px;cursor:pointer;font-weight:750;text-decoration:none}.primary{background:var(--purple);border-color:var(--purple);color:white}button:hover:not(:disabled),.button:hover{border-color:var(--purple)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffb638;outline-offset:2px}button:disabled{cursor:default}
     .panel{margin-top:12px;padding:16px;border:1px solid white;border-radius:20px;background:#fffefa;box-shadow:var(--shadow)}.controls{justify-content:space-between;flex-wrap:wrap}.switches{display:flex;flex-wrap:wrap;gap:14px}.switch{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:750}.switch input{width:20px;height:20px;accent-color:var(--purple)}.contract{font-weight:700}.contract strong{font-size:24px;color:var(--dark)}
     .auction-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.auction{width:100%;border-collapse:separate;border-spacing:5px;text-align:center;table-layout:fixed}.auction th{font-size:15px;color:var(--muted)}.auction td{height:36px;border-radius:8px;background:#f2effa;font-size:18px;font-weight:850}.auction .pass{background:#e8f7ed;color:#28774e;font-size:14px}.auction .double{background:#ffe5e8;color:#b8384b}.red{color:#d24459}.notes{padding:12px;border-radius:13px;background:#f7f5fb;line-height:1.45;font-size:14px}.notes h2{margin:0 0 8px;font-size:16px}.notes p{margin:0 0 8px}.hints{border-top:1px solid #ddd6f4;padding-top:8px}.hints[hidden]{display:none}
-    h2{font-size:18px;margin:0}.hand{margin-top:8px}.suit-row{display:flex;align-items:center;gap:4px;min-height:44px;border-bottom:1px solid #f0edf5}.suit-row:last-child{border:0}.symbol{width:28px;flex:none;text-align:center;font-size:23px;font-weight:850}.cards{display:flex;flex:1;gap:4px}.card{flex:1;min-width:0;max-width:56px;min-height:38px;padding:3px;font-size:18px;font-weight:850}.card:disabled{opacity:.68}.card.selected{border:2px solid var(--purple);background:#eeeaff}.hand-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.score{gap:20px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:14px}.score strong{color:var(--ink)}.feedback{margin-top:12px;padding:14px;border:1px solid #e9e5ef;border-radius:14px;background:#faf9fc}.feedback.correct{background:#e2f5e9}.feedback.incorrect{background:#fff0f1}.feedback p{font-size:15px;line-height:1.45;margin:6px 0 0}.helper{font-size:12px;color:var(--muted)}
+    h2{font-size:18px;margin:0}.hand-heading h2{font-size:16.2px}.hand{margin-top:8px}.suit-row{display:flex;align-items:center;gap:4px;min-height:44px;border-bottom:1px solid #f0edf5}.suit-row:last-child{border:0}.symbol{width:28px;flex:none;text-align:center;font-size:23px;font-weight:850}.cards{display:flex;flex:1;gap:4px}.card{flex:1;min-width:0;max-width:56px;min-height:38px;padding:3px;font-size:18px;font-weight:850}.card:disabled{opacity:.68}.card.selected{border:2px solid var(--purple);background:#eeeaff}.hand-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.feedback{margin-top:12px;padding:14px;border:1px solid #e9e5ef;border-radius:14px;background:#faf9fc}.feedback.correct{background:#e2f5e9}.feedback.incorrect{background:#fff0f1}.feedback p{font-size:15px;line-height:1.45;margin:6px 0 0}.helper{font-size:12px;color:var(--muted)}
     .modal{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#1d1b2f80;padding:16px}.modal[hidden]{display:none}.modal-card{width:min(720px,100%);max-height:88dvh;overflow:auto;background:#fffefa;border-radius:20px;padding:20px}.modal-header{display:flex;justify-content:space-between;align-items:center}.modal-card h3{margin:20px 0 6px;color:var(--dark)}.modal-card p,.modal-card li{font-size:14px;line-height:1.5}.modal-card table{border-collapse:collapse;width:100%;font-size:13px}.modal-card td{padding:7px;border:1px solid #e4e1ed;vertical-align:top}.modal-card td:first-child{font-weight:800;white-space:nowrap}
     @media(max-width:600px){.app{padding:10px 10px 24px}.brand-title{font-size:14px}.brand-subtitle{font-size:10px}.actions{gap:5px}.actions .button,.actions button{padding:8px;font-size:12px}.panel{padding:11px;border-radius:16px}.auction-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.auction{border-spacing:3px}.auction td{font-size:16px}.notes{font-size:12px;padding:9px}.notes h2{font-size:14px}.card{font-size:16px}.contract strong{font-size:20px}}
   </style>
@@ -21,12 +21,11 @@
   <main class="app">
     <header class="topbar"><div class="brand"><div class="brand-mark">♠</div><div><div class="brand-title">Opening Lead Coach</div><div class="brand-subtitle">Practice East's opening lead</div></div></div><div class="actions"><a class="button" href="index.html">Apps</a><button id="rules-open" type="button">ⓘ Lead rules</button></div></header>
     <section class="panel">
-      <div class="controls"><div class="switches"><label class="switch"><input id="train" type="checkbox" checked> Train</label><label class="switch"><input id="hints" type="checkbox"> Auction Hints</label></div><div class="contract">Contract: <strong id="contract">—</strong> North</div></div>
+      <div class="controls"><div class="switches"><label class="switch"><input id="hints" type="checkbox"> Auction Hints</label></div><div class="contract">Contract: <strong id="contract">—</strong> North</div></div>
       <div class="auction-layout"><table class="auction" aria-label="Auction"><thead><tr><th>North</th><th>East</th><th>South</th><th>West</th></tr></thead><tbody id="auction"></tbody></table><aside class="notes"><h2>Auction Notes</h2><div id="auction-notes"></div><div id="auction-hints" class="hints" hidden></div></aside></div>
     </section>
     <section class="panel"><div class="hand-heading"><h2>East's Hand</h2><span class="helper">Choose one card</span></div><div class="hand" id="hand"></div>
-      <div class="hand-actions"><button class="primary" id="deal-button" type="button">Deal new hand ↻</button><button id="reset-button" type="button">Reset score</button></div>
-      <div class="score"><span>Correct leads: <strong id="score">0 / 0</strong></span><span>Accuracy: <strong id="accuracy">0%</strong></span></div>
+      <div class="hand-actions"><button class="primary" id="deal-button" type="button">Deal new hand ↻</button><label class="switch"><input id="train" type="checkbox" checked> Train</label></div>
       <div class="feedback" id="feedback" role="status" aria-live="polite"><div class="feedback-top"><strong id="feedback-title">Your opening lead?</strong></div><p id="feedback-copy">Select a card from East's hand.</p></div>
       <p class="helper">The recommendation follows fixed teaching rules; it is not a guarantee of the best result.</p>
     </section>
@@ -328,11 +327,7 @@
     }
     return cycle;
   }
-  let queue = [], current, hand, recommendation, answered = false, revealed = false, selected = null, attempts = 0, correct = 0;
-  function updateScore() {
-    $("score").textContent = `${correct} / ${attempts}`;
-    $("accuracy").textContent = attempts ? `${Math.round(correct * 100 / attempts)}%` : "0%";
-  }
+  let queue = [], current, hand, recommendation, answered = false, revealed = false, selected = null;
   function explain() {
     const result = recommendation;
     let text = `${result.rank}${symbols[result.suit]} is recommended (${result.suitRule}, ${result.cardRule}). ${result.suitReason} ${result.cardReason}`;
@@ -420,9 +415,8 @@
   }
   function submitLead(card) {
     if (answered || revealed || !$("train").checked) return;
-    answered = true; selected = card; attempts++;
+    answered = true; selected = card;
     const isCorrect = card.suit === recommendation.suit && card.rank === recommendation.rank;
-    if (isCorrect) correct++;
     let comparison = isCorrect ? "" : `You chose ${card.rank}${symbols[card.suit]}. `;
     if (!isCorrect && card.suit !== recommendation.suit) {
       const alternative = recommendation.applicableRules[card.suit][0];
@@ -431,13 +425,12 @@
       else comparison += `That suit does not meet the higher-priority conditions for this lead. `;
     }
     showFeedback(isCorrect ? "Correct" : "Not the prescribed lead", comparison + explain(), isCorrect ? "correct" : "incorrect");
-    updateScore(); renderHand();
+    renderHand();
   }
   $("deal-button").addEventListener("click", newDeal);
-  $("reset-button").addEventListener("click", () => { attempts = 0; correct = 0; updateScore(); });
   $("train").addEventListener("change", () => {
     if (!$("train").checked && current) { revealed = true; showFeedback("Recommended opening lead", explain(), "correct"); }
-    else if (revealed) showFeedback("Answer already shown", "Deal a new hand to resume scored practice.");
+    else if (revealed) showFeedback("Answer already shown", "Deal a new hand to resume practice.");
     renderHand();
   });
   $("hints").addEventListener("change", () => { $("auction-hints").hidden = !$("hints").checked; });
