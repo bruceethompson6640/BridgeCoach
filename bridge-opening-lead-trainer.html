@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2ff">
+  <title>Opening Lead Coach</title>
+  <style>
+    :root{color-scheme:light;--ink:#20233a;--muted:#666a80;--purple:#6b55db;--dark:#4f3bc1;--shadow:0 18px 55px rgba(58,45,114,.13)}
+    *{box-sizing:border-box}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 10% 12%,#ffd6dfa6,transparent 34%),radial-gradient(ellipse at 92% 84%,#bcefd9ad,transparent 35%),#f5f2ff;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,a,input{font:inherit}
+    .app{max-width:980px;margin:auto;padding:16px 16px 32px}.topbar,.brand,.actions,.controls,.hand-heading,.score,.feedback-top{display:flex;align-items:center;gap:10px}.topbar,.hand-heading,.feedback-top{justify-content:space-between}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:var(--purple);color:white;font-size:23px}.brand-title{font-weight:850;font-size:17px}.brand-subtitle{font-size:12px;color:var(--muted)}.actions{flex-wrap:wrap;justify-content:end}
+    button,.button{border:1px solid #e1ddec;border-radius:11px;background:white;color:var(--ink);padding:9px 12px;cursor:pointer;font-weight:750;text-decoration:none}.primary{background:var(--purple);border-color:var(--purple);color:white}button:hover:not(:disabled),.button:hover{border-color:var(--purple)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffb638;outline-offset:2px}button:disabled{cursor:default}
+    .panel{margin-top:12px;padding:16px;border:1px solid white;border-radius:20px;background:#fffefa;box-shadow:var(--shadow)}.controls{justify-content:space-between;flex-wrap:wrap}.switches{display:flex;flex-wrap:wrap;gap:14px}.switch{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:750}.switch input{width:20px;height:20px;accent-color:var(--purple)}.contract{font-weight:700}.contract strong{font-size:24px;color:var(--dark)}
+    .auction-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.auction{width:100%;border-collapse:separate;border-spacing:5px;text-align:center;table-layout:fixed}.auction th{font-size:15px;color:var(--muted)}.auction td{height:36px;border-radius:8px;background:#f2effa;font-size:18px;font-weight:850}.auction .pass{background:#e8f7ed;color:#28774e;font-size:14px}.auction .double{background:#ffe5e8;color:#b8384b}.red{color:#d24459}.notes{padding:12px;border-radius:13px;background:#f7f5fb;line-height:1.45;font-size:14px}.notes h2{margin:0 0 8px;font-size:16px}.notes p{margin:0 0 8px}.hints{border-top:1px solid #ddd6f4;padding-top:8px}.hints[hidden]{display:none}
+    h2{font-size:18px;margin:0}.hand{margin-top:8px}.suit-row{display:flex;align-items:center;gap:4px;min-height:44px;border-bottom:1px solid #f0edf5}.suit-row:last-child{border:0}.symbol{width:28px;flex:none;text-align:center;font-size:23px;font-weight:850}.cards{display:flex;flex:1;gap:4px}.card{flex:1;min-width:0;max-width:56px;min-height:38px;padding:3px;font-size:18px;font-weight:850}.card:disabled{opacity:.68}.card.selected{border:2px solid var(--purple);background:#eeeaff}.hand-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.score{gap:20px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:14px}.score strong{color:var(--ink)}.feedback{margin-top:12px;padding:14px;border:1px solid #e9e5ef;border-radius:14px;background:#faf9fc}.feedback.correct{background:#e2f5e9}.feedback.incorrect{background:#fff0f1}.feedback p{font-size:15px;line-height:1.45;margin:6px 0 0}.helper{font-size:12px;color:var(--muted)}
+    .modal{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#1d1b2f80;padding:16px}.modal[hidden]{display:none}.modal-card{width:min(720px,100%);max-height:88dvh;overflow:auto;background:#fffefa;border-radius:20px;padding:20px}.modal-header{display:flex;justify-content:space-between;align-items:center}.modal-card h3{margin:20px 0 6px;color:var(--dark)}.modal-card p,.modal-card li{font-size:14px;line-height:1.5}.modal-card table{border-collapse:collapse;width:100%;font-size:13px}.modal-card td{padding:7px;border:1px solid #e4e1ed;vertical-align:top}.modal-card td:first-child{font-weight:800;white-space:nowrap}
+    @media(max-width:600px){.app{padding:10px 10px 24px}.brand-title{font-size:14px}.brand-subtitle{font-size:10px}.actions{gap:5px}.actions .button,.actions button{padding:8px;font-size:12px}.panel{padding:11px;border-radius:16px}.auction-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.auction{border-spacing:3px}.auction td{font-size:16px}.notes{font-size:12px;padding:9px}.notes h2{font-size:14px}.card{font-size:16px}.contract strong{font-size:20px}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar"><div class="brand"><div class="brand-mark">♠</div><div><div class="brand-title">Opening Lead Coach</div><div class="brand-subtitle">Practice East's opening lead</div></div></div><div class="actions"><a class="button" href="index.html">Apps</a><button id="rules-open" type="button">ⓘ Lead rules</button></div></header>
+    <section class="panel">
+      <div class="controls"><div class="switches"><label class="switch"><input id="train" type="checkbox" checked> Train</label><label class="switch"><input id="hints" type="checkbox"> Auction Hints</label></div><div class="contract">Contract: <strong id="contract">—</strong> North</div></div>
+      <div class="auction-layout"><table class="auction" aria-label="Auction"><thead><tr><th>North</th><th>East</th><th>South</th><th>West</th></tr></thead><tbody id="auction"></tbody></table><aside class="notes"><h2>Auction Notes</h2><div id="auction-notes"></div><div id="auction-hints" class="hints" hidden></div></aside></div>
+    </section>
+    <section class="panel"><div class="hand-heading"><h2>East's Hand</h2><span class="helper">Choose one card</span></div><div class="hand" id="hand"></div>
+      <div class="hand-actions"><button class="primary" id="deal-button" type="button">Deal new hand ↻</button><button id="reset-button" type="button">Reset score</button></div>
+      <div class="score"><span>Correct leads: <strong id="score">0 / 0</strong></span><span>Accuracy: <strong id="accuracy">0%</strong></span></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"><div class="feedback-top"><strong id="feedback-title">Your opening lead?</strong></div><p id="feedback-copy">Select a card from East's hand.</p></div>
+      <p class="helper">The recommendation follows fixed teaching rules; it is not a guarantee of the best result.</p>
+    </section>
+  </main>
+  <div class="modal" id="rules-modal" role="dialog" aria-modal="true" aria-labelledby="rules-title" hidden><section class="modal-card"><div class="modal-header"><h2 id="rules-title">Opening lead rules</h2><button id="rules-close" type="button" aria-label="Close rules">×</button></div>
+    <p>Use East's hand and the auction only. Choose a suit by the first matching row, then choose a card in that suit. A recommended lead is a teaching heuristic, not a guarantee.</p>
+    <h3>Notrump: choose a suit</h3><table><tbody>
+      <tr><td>NT-S1</td><td>Agreed lead-directing double: named suit, if held.</td></tr><tr><td>NT-S2</td><td>Near-solid suit: 5+ cards with A-K-Q, or K-Q-J with an outside ace.</td></tr><tr><td>NT-S3</td><td>Against an established running minor, partner's only natural suit is a minor, no ace outside it, and an unbid suit has 3+ cards with a solid K-, Q-, J- or 10-high sequence.</td></tr><tr><td>NT-S4</td><td>Partner's only natural suit is a minor; a strong unbid major has 4+ with Q-J-10-9 or K-Q-10, or 5+ with A-J-10.</td></tr><tr><td>NT-S5</td><td>A held natural suit bid by partner.</td></tr><tr><td>NT-S6</td><td>An unbid suit of at least four cards.</td></tr><tr><td>NT-S7</td><td>Any held unbid suit.</td></tr><tr><td>NT-S8</td><td>Any held suit.</td></tr>
+    </tbody></table>
+    <h3>Suit contracts: choose a suit</h3><table><tbody>
+      <tr><td>SU-S1</td><td>Agreed lead-directing double: named suit, if held.</td></tr><tr><td>SU-S2</td><td>Verified ruff threat: trumps, if held.</td></tr><tr><td>SU-S3</td><td>Verified urgent discard threat: a side suit with A-K.</td></tr><tr><td>SU-S4</td><td>Side-suit singleton with 1–3 trumps including A or K, and a card in a different natural partner suit.</td></tr><tr><td>SU-S5</td><td>A held natural partner side suit.</td></tr><tr><td>SU-S6</td><td>A side suit with A-K or a touching, solid or broken sequence headed K, Q, J or 10.</td></tr><tr><td>SU-S7</td><td>Side-suit singleton with 1–3 trumps.</td></tr><tr><td>SU-S8</td><td>A side suit of 2+ cards without A, K or Q.</td></tr><tr><td>SU-S9</td><td>Any held side suit.</td></tr><tr><td>SU-S10</td><td>Trump-only fallback.</td></tr>
+    </tbody></table>
+    <h3>Choose the card</h3><p>In trumps lead the lowest card. Otherwise lead a singleton or the higher of a doubleton. Against notrump lead the ace from A-K with 3+ cards; against a suit lead the ace from any side suit containing one with 3+ cards. Next lead the top of a solid or broken sequence, then the upper card of an interior sequence. Against a suit, next lead the upper card of a two-card touching honor sequence. Otherwise lead fourth-highest from 4+ cards with an honor, second-highest from 4+ without an honor, lowest from three with an honor, or highest from three small.</p>
+    <h3>Definitions and ties</h3><p>Honors are A, K, Q, J and 10. A solid sequence is three consecutive ranks headed by an honor; a broken sequence is t, t−1, t−3, headed by an honor. Interior pairs Q-J, J-10 or 10-9 lie below a separated higher honor. Among suits eligible in the same row, prefer length, sequence quality, suit HCP, unbid suit, major, then spades, hearts, diamonds, clubs. The last tie is arbitrary.</p>
+  </section></div>
+  <script>
+  "use strict";
+  const suits = ["S", "H", "D", "C"];
+  const suitNames = { S:"spades", H:"hearts", D:"diamonds", C:"clubs" };
+  const symbols = { S:"♠", H:"♥", D:"♦", C:"♣" };
+  const ranks = ["A","K","Q","J","10","9","8","7","6","5","4","3","2"];
+  const points = { A:4, K:3, Q:2, J:1 };
+  const bidOrder = ["C","D","H","S","NT"];
+  const seats = ["N","E","S","W"];
+  const $ = id => document.getElementById(id);
+  const shuffle = values => {
+    const result = values.slice();
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  };
+  const bidValue = call => Number(call[0]) * 5 + bidOrder.indexOf(call.slice(1));
+  const nextBid = (suit, after) => {
+    for (let level = 1; level <= 7; level++) {
+      const bid = level + suit;
+      if (bidValue(bid) > bidValue(after)) return bid;
+    }
+    throw new Error("No legal bid available.");
+  };
+  const displayBid = bid => bid.replace(/[SHDC]/g, suit => symbols[suit]);
+  function makeScenario(family, actions, notes = [], hints = [], facts = {}) {
+    const calls = [];
+    let turn = 0;
+    for (const action of actions) {
+      while (seats[turn % 4] !== action[0]) {
+        calls.push({ seat:seats[turn % 4], bid:"P", natural:false });
+        turn++;
+      }
+      calls.push({ seat:action[0], bid:action[1], natural:!!action[2] });
+      turn++;
+    }
+    for (let i = 0; i < 3; i++, turn++) calls.push({ seat:seats[turn % 4], bid:"P", natural:false });
+    const bids = calls.filter(call => call.bid !== "P" && call.bid !== "X");
+    const contract = bids[bids.length - 1].bid;
+    return { family, calls, contract, notes, hints, facts };
+  }
+  function validateScenario(scenario) {
+    if (!scenario || !scenario.facts || !Array.isArray(scenario.calls) || scenario.calls.length < 4) throw new Error("Invalid auction.");
+    let high = -1, lastBidder = null, doubled = false, passes = 0, lastContract = null;
+    const firstByDenomination = new Map(), natural = new Set(), partner = new Set();
+    scenario.calls.forEach((call, index) => {
+      if (call.seat !== seats[index % 4] || (call.seat === "E" && call.bid !== "P") || passes === 3) throw new Error("Invalid auction turn or pass-out.");
+      if (call.bid === "P") { passes++; return; }
+      passes = 0;
+      if (call.bid === "X") {
+        if (lastBidder === null || seats.indexOf(call.seat) % 2 === lastBidder % 2 || doubled) throw new Error("Invalid double.");
+        doubled = true;
+        return;
+      }
+      if (!/^[1-7](C|D|H|S|NT)$/.test(call.bid) || bidValue(call.bid) <= high) throw new Error("Invalid or insufficient bid.");
+      high = bidValue(call.bid);
+      lastBidder = seats.indexOf(call.seat);
+      doubled = false;
+      lastContract = call.bid;
+      const denomination = call.bid.slice(1);
+      if (lastBidder % 2 === 0 && !firstByDenomination.has(denomination)) firstByDenomination.set(denomination, call.seat);
+      if (call.natural && denomination !== "NT") {
+        natural.add(denomination);
+        if (call.seat === "W") partner.add(denomination);
+      }
+    });
+    if (passes !== 3 || lastContract !== scenario.contract || !["3NT","4H","4S","6H","6S","6NT"].includes(lastContract) ||
+        firstByDenomination.get(lastContract.slice(1)) !== "N") throw new Error("Auction must end with North declarer at an allowed contract.");
+    if (scenario.facts.double) {
+      const index = scenario.calls.findIndex(call => call.seat === "W" && call.bid === "X");
+      const doubledCall = scenario.calls.slice(0,index).reverse().find(call => call.bid !== "P");
+      if (scenario.facts.double !== "C" || index < 0 || !doubledCall || doubledCall.bid !== "2C" || doubledCall.natural) throw new Error("Lead-directing double is inconsistent with the auction.");
+    }
+    if ((scenario.facts.ruff || scenario.facts.discard) && lastContract.endsWith("NT")) throw new Error("Suit-contract tactical fact is inconsistent with notrump.");
+    if (scenario.facts.gambling && (!scenario.facts.running || lastContract !== "3NT")) throw new Error("Gambling fact is inconsistent with the auction.");
+    if (scenario.facts.runningSuit && !suits.includes(scenario.facts.runningSuit)) throw new Error("Invalid running suit.");
+    return { natural, partner };
+  }
+  function buildCatalog() {
+    const catalog = [];
+    const add = (family, actions, notes, hints, facts) => catalog.push(makeScenario(family, actions, notes, hints, facts));
+    const stayman = ["South's 2♣ is Stayman, asking about a four-card major."];
+    for (const major of ["H","S"]) {
+      const answer = "2" + major;
+      for (const final of ["3NT","4"+major,"6"+major]) {
+        add("A", [["N","1NT"],["S","2C"],["N",answer,true],["S",final]], stayman, [], {});
+        add("B", [["N","1NT"],["S","2C"],["W","X"],["N",answer,true],["S",final]], stayman.concat("West doubled the artificial 2♣ call."), ["West's double asks for a club lead."], {double:"C"});
+      }
+      add("B", [["N","1NT"],["S","2C"],["W","X"],["N",answer,true],["S","3D",true],["N","3NT"]], stayman.concat("West doubled 2♣; South's 3♦ is natural."), ["West's double asks for a club lead."], {double:"C"});
+      const transfer = major === "H" ? "2D" : "2H";
+      for (const level of ["4","6"]) add("A", [["N","1NT"],["S",transfer],["N",answer],["S",level+major,true]], [`South's ${displayBid(transfer)} transfers to ${suitNames[major]}; North's ${displayBid(answer)} is the forced acceptance.`], [], {});
+    }
+    for (const final of ["3NT","6NT"]) add("A", [["N","1NT"],["S",final]], [], [], {});
+    for (const major of ["H","S"]) for (const level of ["4","6"]) {
+      for (const minor of ["C","D"]) add("C", [["N","1"+major,true],["S","2"+minor,true],["N","2"+major,true],["S",level+major,true]], ["South's two-level minor is natural and game forcing."], [], {});
+      add("D", [["N","1"+major,true],["S","2C"],["W","X"],["N","2"+major,true],["S",level+major,true]], ["South's 2♣ is an artificial game-forcing relay; West doubled it."], ["West's double asks for a club lead."], {double:"C"});
+    }
+    for (const minor of ["C","D"]) for (const major of ["H","S"]) {
+      const other = minor === "C" ? "D" : "C";
+      const note = `West's ${symbols[other]} overcall is natural.`;
+      add("E", [["N","1"+minor,true],["S","1"+major,true],["W","3"+other,true],["N","3NT"]], [note,"North's 3NT is a gambling convention."], [`The agreement shows a self-running ${suitNames[minor]} suit and no outside ace or king.`], {running:true,gambling:true,runningSuit:minor});
+      add("G", [["N","1"+minor,true],["S","1"+major,true],["W","2"+other,true],["N","2NT"],["S","3NT"]], [note,"North's 2NT is natural and balanced."], [], {});
+    }
+    for (const [south,west,continuation] of [
+      ["2C","2D",[["N","2NT"],["S","3C",true],["N","3NT"]]],
+      ["2C","2D",[["N","3NT"]]], ["2C","3D",[["N","3NT"]]], ["3C","3D",[["N","3NT"]]]
+    ]) add("F", [["N","1NT"],["S",south,true],["W",west,true],...continuation], [`South's ${displayBid(south)} is natural and shows at least six clubs headed by A-K-Q.`, `West's ${displayBid(west)} is a natural diamond overcall.`], ["South has shown a running club suit."], {running:true,runningSuit:"C",knownSouthClubs:true});
+    for (const major of ["H","S"]) {
+      const others = suits.filter(suit => suit !== major);
+      for (const x of others) for (const y of others.filter(suit => suit !== x)) {
+        const w = nextBid(y,"2"+x), n = nextBid(major,w);
+        const h = [["N","1"+major,true],["S","2"+x,true],["W",w,true],["N",n,true]];
+        if (n !== "4"+major) h.push(["S","4"+major,true]);
+        add("H", h, [`South's ${displayBid("2"+x)} and West's ${displayBid(w)} are natural.`], [], {});
+        const rebid = nextBid(major,"2"+x), side = "3"+x;
+        const tryBid = nextBid(y,side);
+        add("J", [["N","1"+major,true],["S","2"+x,true],["N",rebid,true],["S",side,true],["N",tryBid,true],["S","4"+major,true]],
+          [`South's ${displayBid(side)} shows at least six ${suitNames[x]}. North's ${displayBid(tryBid)} is a help-suit game try showing losers in ${suitNames[y]}.`],
+          [`Dummy's running ${suitNames[x]} may allow early discards of declarer's ${suitNames[y]} losers.`], {discard:true,runningSuit:x});
+        for (const z of others.filter(suit => suit !== x && suit !== y)) {
+          const northSide = nextBid(y,"2"+x);
+          const splinter = major === "H" && z === "S" ? "3S" : "4"+z;
+          add("I", [["N","1"+major,true],["S","2"+x,true],["N",northSide,true],["S",splinter],["N","4"+major,true]],
+            [`South's ${displayBid(splinter)} is a splinter agreeing ${suitNames[major]} and showing shortness in ${suitNames[z]}.`],
+            [`Dummy may be able to ruff ${suitNames[z]}; a ruff is not guaranteed.`], {ruff:true});
+        }
+      }
+    }
+    add("K", [["N","1NT"],["S","2C",true],["W","2D",true],["N","2H",true],["S","2S",true],["N","3NT"]], ["South's 2♣ is natural, not Stayman. West's 2♦ is natural; North's 2♥ and South's 2♠ are natural."], [], {});
+    const seen = new Set();
+    for (const scenario of catalog) {
+      validateScenario(scenario);
+      const key = scenario.calls.map(call => call.bid).join(" ");
+      if (seen.has(key)) throw new Error("Duplicate auction in catalog.");
+      seen.add(key);
+    }
+    if (catalog.length !== 81) throw new Error("Auction catalog must contain 81 entries.");
+    return catalog;
+  }
+  function holdingFeatures(holding) {
+    const has = rank => holding.includes(rank);
+    let solid = null, broken = null, interior = null, touching = null;
+    for (let i = 0; i <= 4; i++) {
+      if (!has(ranks[i])) continue;
+      if (!solid && has(ranks[i+1]) && has(ranks[i+2])) solid = ranks[i];
+      if (!broken && has(ranks[i+1]) && !has(ranks[i+2]) && has(ranks[i+3])) broken = ranks[i];
+      if (!touching && has(ranks[i+1])) touching = ranks[i];
+    }
+    for (const pair of [["Q","J"],["J","10"],["10","9"]]) {
+      if (has(pair[0]) && has(pair[1]) && ranks.some((rank, index) => index < ranks.indexOf(pair[0]) - 1 && index <= 4 && has(rank))) {
+        interior = pair[0];
+        break;
+      }
+    }
+    return { solid, broken, interior, touching, quality:solid ? 4 : broken ? 3 : interior ? 2 : touching ? 1 : 0 };
+  }
+  function validateHand(cards) {
+    if (!Array.isArray(cards) || cards.length !== 13) throw new Error("The hand must contain exactly 13 cards.");
+    const seen = new Set();
+    for (const card of cards) {
+      if (!card || !suits.includes(card.suit) || !ranks.includes(card.rank)) throw new Error("The hand contains an invalid card.");
+      const key = card.suit + card.rank;
+      if (seen.has(key)) throw new Error("The hand contains a duplicate card.");
+      seen.add(key);
+    }
+  }
+  function chooseLead(cards, scenario) {
+    validateHand(cards);
+    const auction = validateScenario(scenario);
+    if (scenario.facts.knownSouthClubs && cards.some(card => card.suit === "C" && ["A","K","Q"].includes(card.rank))) throw new Error("East's hand contradicts South's shown club honors.");
+    const bySuit = Object.fromEntries(suits.map(suit => [suit, cards.filter(card => card.suit === suit).map(card => card.rank).sort((a,b) => ranks.indexOf(a) - ranks.indexOf(b))]));
+    const features = Object.fromEntries(suits.map(suit => [suit, holdingFeatures(bySuit[suit])]));
+    const held = suits.filter(suit => bySuit[suit].length);
+    const trump = scenario.contract.slice(1) === "NT" ? null : scenario.contract.slice(1);
+    const onlyPartner = auction.partner.size === 1 ? [...auction.partner][0] : null;
+    const partnerMinor = onlyPartner === "C" || onlyPartner === "D";
+    const unbid = suit => !auction.natural.has(suit);
+    const has = (suit, rank) => bySuit[suit].includes(rank);
+    const tieVector = suit => [
+      bySuit[suit].length, features[suit].quality,
+      bySuit[suit].reduce((sum, rank) => sum + (points[rank] || 0), 0),
+      unbid(suit) ? 1 : 0, suit === "S" || suit === "H" ? 1 : 0, 4 - suits.indexOf(suit)
+    ];
+    const compare = (a,b) => {
+      const av = tieVector(a), bv = tieVector(b);
+      for (let i = 0; i < av.length; i++) if (av[i] !== bv[i]) return bv[i] - av[i];
+      return 0;
+    };
+    const allSameExceptFixed = (a,b) => tieVector(a).slice(0,5).every((value,index) => value === tieVector(b)[index]);
+    const nearSolid = suit => bySuit[suit].length >= 5 &&
+      ((has(suit,"A") && has(suit,"K") && has(suit,"Q")) ||
+       (has(suit,"K") && has(suit,"Q") && has(suit,"J") && held.some(other => other !== suit && has(other,"A"))));
+    const strongMajor = suit => (suit === "S" || suit === "H") && unbid(suit) &&
+      ((bySuit[suit].length >= 4 && ((has(suit,"Q") && has(suit,"J") && has(suit,"10") && has(suit,"9")) ||
+        (has(suit,"K") && has(suit,"Q") && has(suit,"10")))) ||
+       (bySuit[suit].length >= 5 && has(suit,"A") && has(suit,"J") && has(suit,"10")));
+    const side = held.filter(suit => suit !== trump);
+    const singletonWithRoute = suit => bySuit[suit].length === 1 && bySuit[trump].length >= 1 && bySuit[trump].length <= 3 &&
+      (has(trump,"A") || has(trump,"K")) && [...auction.partner].some(other => other !== suit && bySuit[other].length);
+    const sequenceForSuit = suit => has(suit,"A") && has(suit,"K") ||
+      [features[suit].solid,features[suit].broken,features[suit].touching].some(rank => ["K","Q","J","10"].includes(rank));
+    const groups = trump ? [
+      ["SU-S1", scenario.facts.double ? held.filter(s => s === scenario.facts.double) : [], "Partner's agreed lead-directing double takes priority."],
+      ["SU-S2", scenario.facts.ruff ? held.filter(s => s === trump) : [], "A trump lead may reduce dummy's ruffing opportunities."],
+      ["SU-S3", scenario.facts.discard ? side.filter(s => has(s,"A") && has(s,"K")) : [], "Cash a fast winner before possible discards."],
+      ["SU-S4", side.filter(singletonWithRoute), "A singleton offers a ruff prospect and partner's suit may offer a route."],
+      ["SU-S5", side.filter(s => auction.partner.has(s)), "Partner naturally bid this side suit."],
+      ["SU-S6", side.filter(sequenceForSuit), "This side suit has touching honors or a sequence."],
+      ["SU-S7", bySuit[trump].length >= 1 && bySuit[trump].length <= 3 ? side.filter(s => bySuit[s].length === 1) : [], "The singleton offers a possible ruff."],
+      ["SU-S8", side.filter(s => bySuit[s].length >= 2 && !has(s,"A") && !has(s,"K") && !has(s,"Q")), "This relatively passive side suit avoids leading away from a high honor."],
+      ["SU-S9", side, "No higher-priority side-suit choice applies."],
+      ["SU-S10", held.filter(s => s === trump), "Only trumps are held."]
+    ] : [
+      ["NT-S1", scenario.facts.double ? held.filter(s => s === scenario.facts.double) : [], "Partner's agreed lead-directing double takes priority."],
+      ["NT-S2", held.filter(nearSolid), "A near-solid long suit offers a direct source of tricks."],
+      ["NT-S3", (scenario.facts.running || scenario.facts.gambling) && partnerMinor && !held.some(s => s !== onlyPartner && has(s,"A")) ?
+        held.filter(s => unbid(s) && ["K","Q","J","10"].some(rank => {
+          const index = ranks.indexOf(rank);
+          return has(s,rank) && has(s,ranks[index+1]) && has(s,ranks[index+2]);
+        })) : [], "A sequence is a relatively passive lead against the shown running minor."],
+      ["NT-S4", partnerMinor ? held.filter(strongMajor) : [], "A strong unbid major takes priority over partner's minor."],
+      ["NT-S5", held.filter(s => auction.partner.has(s)), "Partner naturally bid this suit."],
+      ["NT-S6", held.filter(s => unbid(s) && bySuit[s].length >= 4), "An unbid long suit can develop winners."],
+      ["NT-S7", held.filter(unbid), "No longer unbid suit qualifies; this held suit is unbid."],
+      ["NT-S8", held, "No held partner or unbid suit is available."]
+    ];
+    const winning = groups.find(group => group[1].length);
+    if (!winning) throw new Error("No eligible suit found.");
+    const candidates = winning[1].slice().sort(compare), suit = candidates[0], holding = bySuit[suit], feature = features[suit];
+    let rank, cardRule, cardReason;
+    if (suit === trump) { rank = holding[holding.length-1]; cardRule = "SU-C1"; cardReason = "Lead the lowest trump."; }
+    else if (holding.length === 1) { rank = holding[0]; cardRule = trump ? "SU-C2" : "NT-C1"; cardReason = "Lead the singleton."; }
+    else if (holding.length === 2) { rank = holding[0]; cardRule = trump ? "SU-C3" : "NT-C2"; cardReason = "Lead the higher card from a doubleton."; }
+    else if (trump && has(suit,"A")) { rank = "A"; cardRule = "SU-C4"; cardReason = "Against a suit, lead the ace rather than underlead it."; }
+    else if (!trump && has(suit,"A") && has(suit,"K")) { rank = "A"; cardRule = "NT-C3"; cardReason = "Lead the ace from A-K."; }
+    else if (feature.solid || feature.broken) {
+      rank = [feature.solid,feature.broken].filter(Boolean).sort((a,b) => ranks.indexOf(a)-ranks.indexOf(b))[0];
+      cardRule = trump ? "SU-C5" : "NT-C4"; cardReason = "Lead the top of the highest solid or broken sequence.";
+    } else if (feature.interior) { rank = feature.interior; cardRule = trump ? "SU-C6" : "NT-C5"; cardReason = "Lead the upper card of the interior sequence."; }
+    else if (trump && feature.touching && ["K","Q","J","10"].includes(feature.touching)) { rank = feature.touching; cardRule = "SU-C7"; cardReason = "Lead the upper touching honor."; }
+    else if (holding.length >= 4 && holding.some(r => ranks.indexOf(r) <= 4)) { rank = holding[3]; cardRule = trump ? "SU-C8" : "NT-C6"; cardReason = "Lead fourth-highest from this honor holding."; }
+    else if (holding.length >= 4) { rank = holding[1]; cardRule = trump ? "SU-C9" : "NT-C7"; cardReason = "Lead second-highest from this weak holding."; }
+    else if (holding.some(r => ranks.indexOf(r) <= 4)) { rank = holding[holding.length-1]; cardRule = trump ? "SU-C10" : "NT-C8"; cardReason = "Lead the lowest of three with an honor."; }
+    else { rank = holding[0]; cardRule = trump ? "SU-C11" : "NT-C9"; cardReason = "Lead the highest of three small cards."; }
+    if (!has(suit,rank)) throw new Error("Selected card is not in the hand.");
+    const applicableRules = Object.fromEntries(held.map(candidate => [candidate, groups.filter(group => group[1].includes(candidate)).map(group => group[0])]));
+    return { suit, rank, suitRule:winning[0], cardRule, suitReason:winning[2], cardReason, candidates, applicableRules,
+      tieDetails:candidates.map(candidate => ({suit:candidate, criteria:tieVector(candidate)})),
+      arbitraryTie:candidates.length > 1 && allSameExceptFixed(candidates[0],candidates[1]),
+      voidDouble:!!scenario.facts.double && !bySuit[scenario.facts.double].length };
+  }
+  function dealHand(scenario, targetRule = null) {
+    const deck = suits.flatMap(suit => ranks.map(rank => ({suit,rank})));
+    const maxHcp = scenario.contract[0] === "6" ? 7 : 12;
+    for (let attempt = 0; attempt < 100000; attempt++) {
+      const cards = shuffle(deck).slice(0,13);
+      const hcp = cards.reduce((sum,card) => sum + (points[card.rank] || 0),0);
+      if (hcp > maxHcp || suits.some(suit => cards.filter(card => card.suit === suit).length > 5)) continue;
+      if (scenario.facts.knownSouthClubs && cards.some(card => card.suit === "C" && ["A","K","Q"].includes(card.rank))) continue;
+      if (scenario.family === "E" && cards.some(card => card.suit === scenario.facts.runningSuit && ["A","K","Q","J","10","9","8"].includes(card.rank))) continue;
+      if (scenario.family === "J" && cards.some(card => card.suit === scenario.facts.runningSuit && ["A","K","Q"].includes(card.rank))) continue;
+      if (scenario.family === "K" && cards.some(card => card.suit === "D")) continue;
+      if (targetRule && chooseLead(cards,scenario).suitRule !== targetRule) continue;
+      return cards;
+    }
+    throw new Error("Unable to generate a suitable East hand after 100,000 attempts.");
+  }
+  const catalog = buildCatalog();
+  function makeCycle() {
+    const cycle = shuffle(catalog).map(scenario => ({...scenario}));
+    const targets = [
+      ["A","NT-S7",s => s.contract === "3NT" && s.calls.some(c => c.seat === "N" && c.bid === "2H")],
+      ["A","NT-S2",s => s.contract === "3NT"], ["A","NT-S6",s => s.contract === "3NT"],
+      ["B","NT-S1",s => s.contract === "3NT"], ["E","NT-S3"], ["F","NT-S3"], ["F","NT-S5"],
+      ["G","NT-S4"], ["K","NT-S8"], ["D","SU-S1"], ["I","SU-S2"], ["J","SU-S3"],
+      ["H","SU-S4"], ["H","SU-S5"], ["C","SU-S7"], ["C","SU-S6"], ["C","SU-S8"]
+    ];
+    for (const [family, rule, matches] of targets) {
+      const scenario = cycle.find(item => item.family === family && !item.targetRule && (!matches || matches(item)));
+      if (!scenario) throw new Error(`No auction available for ${rule} coverage.`);
+      scenario.targetRule = rule;
+    }
+    return cycle;
+  }
+  let queue = [], current, hand, recommendation, answered = false, revealed = false, selected = null, attempts = 0, correct = 0;
+  function updateScore() {
+    $("score").textContent = `${correct} / ${attempts}`;
+    $("accuracy").textContent = attempts ? `${Math.round(correct * 100 / attempts)}%` : "0%";
+  }
+  function explain() {
+    const result = recommendation;
+    let text = `${result.rank}${symbols[result.suit]} is recommended (${result.suitRule}, ${result.cardRule}). ${result.suitReason} ${result.cardReason}`;
+    if (result.voidDouble) text += " The requested club suit cannot be led because East is void.";
+    if (result.arbitraryTie) text += " The final tie was resolved by the fixed suit order; another tied suit may also be reasonable.";
+    text += " The outcome depends on unseen cards and later play.";
+    return text;
+  }
+  function showFeedback(title, text, state = "") {
+    $("feedback").className = "feedback" + (state ? " " + state : "");
+    $("feedback-title").textContent = title;
+    $("feedback-copy").textContent = text;
+  }
+  function renderHand() {
+    $("hand").replaceChildren();
+    for (const suit of suits) {
+      const row = document.createElement("div");
+      row.className = "suit-row";
+      const symbol = document.createElement("span");
+      symbol.className = "symbol" + (suit === "H" || suit === "D" ? " red" : "");
+      symbol.textContent = symbols[suit];
+      row.append(symbol);
+      const holder = document.createElement("div");
+      holder.className = "cards";
+      for (const card of hand.filter(card => card.suit === suit).sort((a,b) => ranks.indexOf(a.rank)-ranks.indexOf(b.rank))) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "card" + (suit === "H" || suit === "D" ? " red" : "") + (selected && selected.suit === suit && selected.rank === card.rank ? " selected" : "");
+        button.textContent = card.rank;
+        button.setAttribute("aria-label", `${card.rank} of ${suitNames[suit]}`);
+        button.disabled = !$("train").checked || answered || revealed;
+        button.addEventListener("click", () => submitLead(card));
+        holder.append(button);
+      }
+      if (!holder.childElementCount) holder.textContent = "—";
+      row.append(holder);
+      $("hand").append(row);
+    }
+  }
+  function renderAuction() {
+    $("contract").textContent = displayBid(current.contract);
+    $("auction").replaceChildren();
+    for (let i = 0; i < current.calls.length; i += 4) {
+      const row = document.createElement("tr");
+      for (const call of current.calls.slice(i,i+4)) {
+        const cell = document.createElement("td");
+        cell.textContent = call.bid === "P" ? "Pass" : displayBid(call.bid);
+        if (call.bid === "P") cell.className = "pass";
+        else if (call.bid === "X") cell.className = "double";
+        else if (/[HD]/.test(call.bid)) cell.className = "red";
+        row.append(cell);
+      }
+      for (let j = current.calls.slice(i,i+4).length; j < 4; j++) row.append(document.createElement("td"));
+      $("auction").append(row);
+    }
+    $("auction-notes").replaceChildren();
+    for (const note of current.notes.length ? current.notes : ["No special agreements in this auction."]) {
+      const p = document.createElement("p"); p.textContent = note; $("auction-notes").append(p);
+    }
+    $("auction-hints").replaceChildren();
+    for (const hint of current.hints.length ? current.hints : ["No explicit tactical hint for this auction."]) {
+      const p = document.createElement("p"); p.textContent = hint; $("auction-hints").append(p);
+    }
+    $("auction-hints").hidden = !$("hints").checked;
+  }
+  function newDeal() {
+    try {
+      if (!queue.length) queue = makeCycle();
+      const next = queue[queue.length-1];
+      const nextHand = dealHand(next,next.targetRule);
+      const nextRecommendation = chooseLead(nextHand,next);
+      queue.pop(); current = next; hand = nextHand; recommendation = nextRecommendation;
+      answered = false; revealed = false; selected = null;
+      renderAuction();
+      if (!$("train").checked) {
+        revealed = true;
+        showFeedback("Recommended opening lead", explain(), "correct");
+      } else showFeedback("Your opening lead?", "Select a card from East's hand.");
+      renderHand();
+    } catch (error) {
+      showFeedback("Unable to deal", error.message, "incorrect");
+      $("hand").replaceChildren();
+      console.error(error);
+    }
+  }
+  function submitLead(card) {
+    if (answered || revealed || !$("train").checked) return;
+    answered = true; selected = card; attempts++;
+    const isCorrect = card.suit === recommendation.suit && card.rank === recommendation.rank;
+    if (isCorrect) correct++;
+    let comparison = isCorrect ? "" : `You chose ${card.rank}${symbols[card.suit]}. `;
+    if (!isCorrect && card.suit !== recommendation.suit) {
+      const alternative = recommendation.applicableRules[card.suit][0];
+      if (alternative && alternative !== recommendation.suitRule) comparison += `${recommendation.suitRule} takes precedence over ${alternative}. `;
+      else if (alternative) comparison += `Both suits qualify under ${alternative}; the suit tie-breakers select ${suitNames[recommendation.suit]}. `;
+      else comparison += `That suit does not meet the higher-priority conditions for this lead. `;
+    }
+    showFeedback(isCorrect ? "Correct" : "Not the prescribed lead", comparison + explain(), isCorrect ? "correct" : "incorrect");
+    updateScore(); renderHand();
+  }
+  $("deal-button").addEventListener("click", newDeal);
+  $("reset-button").addEventListener("click", () => { attempts = 0; correct = 0; updateScore(); });
+  $("train").addEventListener("change", () => {
+    if (!$("train").checked && current) { revealed = true; showFeedback("Recommended opening lead", explain(), "correct"); }
+    else if (revealed) showFeedback("Answer already shown", "Deal a new hand to resume scored practice.");
+    renderHand();
+  });
+  $("hints").addEventListener("change", () => { $("auction-hints").hidden = !$("hints").checked; });
+  $("rules-open").addEventListener("click", () => { $("rules-modal").hidden = false; $("rules-close").focus(); });
+  $("rules-close").addEventListener("click", () => { $("rules-modal").hidden = true; $("rules-open").focus(); });
+  $("rules-modal").addEventListener("click", event => { if (event.target === $("rules-modal")) $("rules-close").click(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && !$("rules-modal").hidden) $("rules-close").click(); });
+  newDeal();
+  </script>
+</body>
+</html>

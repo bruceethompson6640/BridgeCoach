@@ -1,9 +1,10 @@
 # Bridge Practice
 
-A mobile-friendly bridge bidding practice project with seven practice choices:
+A mobile-friendly bridge practice project with eight practice choices:
 
 - **Opening Bid Coach** — choose the opening call for a dealt 13-card hand.
 - **Reply Bid Coach** — choose South's response to North's displayed opening.
+- **Opening Lead Coach** — study a curated auction and choose East's opening lead.
 - **Weak Two Reply Coach** — practice the same reply rules with North restricted
   to weak 2♦, 2♥, or 2♠ openings.
 - **Weak Three Reply Coach** — practice the same reply rules with North restricted
@@ -20,10 +21,19 @@ The Reply Coach includes responses to three-level suit openings, including
 5♣ and 5♦ support raises. The specialized reply modes use the same reply rules,
 but deal only their respective North openings and show only the applicable
 in-app reply rules. The general Reply Bid Coach shows all reply rules.
+The Opening Lead Coach uses 81 curated, heuristic auctions with North as
+declarer. Its recommendations follow the in-app rules and are not statistically
+validated optimal leads. Train off reveals a recommendation without changing
+the score; Auction Hints shows additional tactical facts. Each auction cycle
+includes selected hands exercising the auction-based lead rules. The specified
+Catalog H SU-S7 example is impossible under the five-card suit limit, so its
+exercise uses a no-overcall Catalog C auction. The trump-only SU-S10 fallback
+is tested separately; it cannot occur under that hand limit.
+
 When adding a reply practice mode, configure its opening bids in `practiceModes`
 and scope rule sections and notes with `data-rule-openings` so the rules panel
 remains filtered automatically.
-In every coach, South's card values resize to fit each suit on the screen,
+In the bidding coaches, South's card values resize to fit each suit on the screen,
 and bid labels are enlarged for readability.
 After a 2NT opening, 3♣ Stayman requires 5+ HCP and a four-card major;
 its priority relative to transfers is shown in the Reply Coach rules.
@@ -46,11 +56,14 @@ To run all choices from one self-contained file, open
 
 Run the layout checks with `npm run test:opening-card-layout` and
 `npm run test:reply-card-layout`.
+Run the opening-lead catalog, rule, and interface checks with
+`node test-opening-lead.js`.
 
 ## Project files
 
 - [bridge-bid-trainer.html](./bridge-bid-trainer.html) — Opening Bid Coach.
 - [bridge-reply-trainer.html](./bridge-reply-trainer.html) — Reply Bid Coach.
+- [bridge-opening-lead-trainer.html](./bridge-opening-lead-trainer.html) — Opening Lead Coach.
 - [bridge-opening-rules-updated.pdf](./bridge-opening-rules-updated.pdf) and
   [bridge-reply-rules-updated.pdf](./bridge-reply-rules-updated.pdf) — rules
   documentation; the corresponding `*-print.html` files are their printable

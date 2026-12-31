@@ -17,20 +17,19 @@
     .menu { display:grid;grid-template-columns:1fr 1fr;gap:14px; }
     .app-card { min-height:230px;padding:20px;border:1px solid rgba(255,255,255,.85);border-radius:22px;background:rgba(255,254,250,.94);box-shadow:var(--shadow);text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;transition:.15s ease; }
     .app-card:hover { transform:translateY(-3px);border-color:#b7adef; }
-    .app-card:last-child { grid-column:1 / -1; }
     .card-icon { width:50px;height:50px;display:grid;place-items:center;border-radius:15px;background:#f0edff;color:var(--purple);font-size:29px; }
     .reply .card-icon { background:#e8f7ed;color:#28774e; }
     .app-card h2 { margin:18px 0 5px;font-size:21px;letter-spacing:-.5px; }
     .app-card p { margin:0;color:var(--muted);font-size:12px;line-height:1.45; }
     .open { margin-top:16px;font-size:11px;font-weight:850;color:var(--purple); }.reply .open { color:#28774e; }
-    @media(max-width:560px){main{align-content:start}.menu{grid-template-columns:1fr}.app-card{min-height:165px}.app-card:last-child{grid-column:auto}.app-card h2{margin-top:12px}}
+    @media(max-width:560px){main{align-content:start}.menu{grid-template-columns:1fr}.app-card{min-height:165px}.app-card h2{margin-top:12px}}
   </style>
 </head>
 <body>
   <main>
     <div class="brand"><div class="brand-mark">♠</div><div><div class="brand-title">Bridge Practice</div><div class="brand-subtitle">Choose a trainer</div></div></div>
     <h1>What will you practice?</h1>
-    <p class="intro">Choose a trainer for the bidding practice you want.</p>
+    <p class="intro">Choose a trainer for the bridge practice you want.</p>
     <div class="menu">
       <a class="app-card" href="bridge-bid-trainer.html">
         <div><div class="card-icon">♣</div><h2>Opening Bid Coach</h2><p>Deal a 13-card South hand and choose the correct opening call.</p></div>
@@ -39,6 +38,10 @@
       <a class="app-card reply" href="bridge-reply-trainer.html">
         <div><div class="card-icon">♥</div><h2>Reply Bid Coach</h2><p>See a partner opening and practice the responder's North hand bid.</p></div>
         <div class="open">Open reply trainer →</div>
+      </a>
+      <a class="app-card" href="bridge-opening-lead-trainer.html">
+        <div><div class="card-icon">♠</div><h2>Opening Lead Coach</h2><p>Study the auction and choose East's opening lead.</p></div>
+        <div class="open">Open lead trainer →</div>
       </a>
       <a class="app-card reply" href="bridge-reply-trainer.html?practice=weak-two">
         <div><div class="card-icon">♦</div><h2>Weak Two Reply Coach</h2><p>Practice South's replies to North's weak 2♦, 2♥, or 2♠ openings.</p></div>
